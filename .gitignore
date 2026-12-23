@@ -1,0 +1,5 @@
+# Reference material kept in the project folder but never published
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
