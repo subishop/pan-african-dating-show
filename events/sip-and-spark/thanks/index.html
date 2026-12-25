@@ -18,7 +18,7 @@
 <link rel="preload" href="../../../fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../css/site.css">
 <link rel="stylesheet" href="../../../css/events.css">
-<script>document.documentElement.className="js"</script>
+<script>var h=document.documentElement,t;h.className="js";try{t=sessionStorage.pdsT.split("|");sessionStorage.removeItem("pdsT");if(Date.now()-t[2]<5e3){h.className+=" tin tin-"+t[0];h.setAttribute("data-tn",t[1])}}catch(e){}</script>
 <script src="../../../js/site.js" defer></script>
 <script src="../../../js/events.js" defer></script>
 </head>
@@ -27,15 +27,19 @@
 <!-- header:start -->
 <div class="preview-bar" role="note">Preview site. Some numbers, details and forms are stand ins.</div>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="../../../"><img src="../../../img/logo-200.webp" srcset="../../../img/logo-200.webp 1x, ../../../img/logo-400.webp 2x" width="200" height="104" alt="The Pan African Dating Show, home"></a>
+<a class="brand" href="../../../"><img src="../../../img/logo-200.webp" srcset="../../../img/logo-200.webp 1x, ../../../img/logo-400.webp 2x" width="200" height="104" alt="The Pan African Dating Show, home"><svg class="heart" viewBox="0 0 104 88" aria-hidden="true" focusable="false"><path d="M20.8 2C17.2 2.7 13.8 3.9 11.1 6C8.4 8.1 6.2 11.5 4.7 14.7C3.2 17.8 2.3 21.4 2 24.9C1.7 28.4 2.4 32.3 3.1 35.8C3.9 39.2 5 42.5 6.5 45.7C8.1 48.8 10.1 51.9 12.5 54.5C14.9 57.2 18.2 59.2 20.9 61.7C23.6 64.1 26.2 66.5 28.8 69.1C31.3 71.7 33.8 74.6 36.1 77.4C38.4 80.2 40.3 84.7 42.8 86C45.3 87.3 48.3 86.6 51.1 85.3C53.8 84 56.6 80.3 59.4 78.1C62.3 75.9 65.2 73.8 68.2 71.9C71.1 70 74.2 68.2 77.3 66.5C80.3 64.8 83.6 63.7 86.6 61.7C89.5 59.7 92.7 57.2 95 54.5C97.2 51.8 99 48.6 100.2 45.3C101.3 42 102.1 38.3 102 34.8C101.9 31.3 101 27.6 99.7 24.4C98.5 21.1 96.7 17.9 94.6 15.2C92.5 12.4 90.1 9.1 87.1 7.7C84.1 6.2 80.2 6.4 76.7 6.5C73.2 6.7 69.5 7.3 66.3 8.7C63.1 10.2 60.2 14.8 57.6 15.1C55 15.5 53.2 12.8 50.7 10.9C48.2 9.1 45.7 5.5 42.6 4C39.5 2.5 35.7 2.3 32.1 2C28.4 1.7 24.3 1.3 20.8 2Z"/></svg></a>
 <a class="btn btn-red nav-cta" href="../../../events/sip-and-spark/">Sip and Spark</a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg></button>
-<nav id="nav" aria-label="Main"><ul>
-<li><a href="../../../watch/">Watch</a></li>
-<li><a href="../../../events/" aria-current="page">Events</a></li>
-<li><a href="../../../get-cast/">Get Cast</a></li>
-<li><a href="../../../about/">About</a></li>
-</ul></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="nav" aria-label="Main">
+<button class="menu-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<ul>
+<li class="n-watch"><a href="../../../watch/">Watch</a></li>
+<li class="n-events"><a href="../../../events/" aria-current="page">Events</a></li>
+<li class="n-cast"><a href="../../../get-cast/">Get Cast</a></li>
+<li class="n-about"><a href="../../../about/">About</a></li>
+</ul>
+<div class="menu-foot"><a class="mf-event" href="../../../events/sip-and-spark/">Sip and Spark<small>Saturday 13 February 2027</small></a><a href="https://wa.me/256762709055" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/thepanafricandatingshow" target="_blank" rel="noopener">Instagram</a></div>
+</nav>
 </div></header>
 <!-- header:end -->
 
