@@ -73,10 +73,7 @@ a{color:inherit}
 .scrolled .nav-cta:hover{transform:translateY(calc(-.5rem - 2px))}
 .brand{position:relative;display:flex;align-items:center;min-height:3rem;margin-right:auto;padding-right:.9rem;transform-origin:0 50%}
 .brand img{width:auto;height:2.75rem;animation:logo-in .55s cubic-bezier(.2,.8,.3,1) .1s both}
-.heart{position:absolute;right:-.1rem;top:.15rem;width:1.1rem;height:auto;overflow:visible;fill:var(--red);stroke:var(--cream);stroke-width:7;stroke-linejoin:round;paint-order:stroke;transform-origin:50% 85%;animation:heart-pop .45s cubic-bezier(.3,1.7,.5,1) .6s backwards,heart-beat 5s ease-in-out 2.4s infinite}
 @keyframes logo-in{from{opacity:0;transform:translateY(8px)}}
-@keyframes heart-pop{from{transform:scale(0) rotate(-14deg)}}
-@keyframes heart-beat{0%,26%,100%{transform:scale(1)}6%{transform:scale(1.28)}13%{transform:scale(1)}19%{transform:scale(1.2)}}
 .nav-cta{min-height:2.75rem;padding:0 var(--s4);font-size:var(--t-sm)}
 .menu-btn{display:none;place-items:center;width:3rem;height:3rem;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:var(--r-sm)}
 .menu-btn svg{width:1.75rem;height:1.75rem}
@@ -119,7 +116,6 @@ html.menu-open{overflow:hidden}
 .scrolled #nav ul{transform:translateY(-.5rem)}
 .nav-cta{min-height:3rem;padding:0 var(--s5);font-size:var(--t-base)}
 .brand img{height:3.25rem}
-.heart{width:1.35rem;right:-.2rem;top:.1rem}
 }
 
 /* shared page change: the pattern layer, the colour cover and the page name */

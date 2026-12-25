@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PDS logo sheet</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/poppins-700.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#F4EADB;color:#141012;font:400 1rem/1.5 Poppins,Arial,sans-serif;padding:clamp(1rem,4vw,3rem)}
+h1{font-size:1.6rem;margin:0 0 .25rem}
+h2{font-size:1.05rem;margin:3rem 0 1rem;text-transform:uppercase;letter-spacing:.08em}
+p.note{margin:0;opacity:.7}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.25rem}
+.card{border-radius:10px;padding:clamp(1rem,3vw,2rem);display:flex;flex-direction:column;gap:1rem;justify-content:space-between}
+.card img{display:block;width:100%;height:auto}
+.card b{font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.cream{background:#F4EADB;outline:1px solid rgba(20,16,18,.18);outline-offset:-1px}
+.ink{background:#141012;color:#F4EADB}
+.red{background:#E3241F;color:#F4EADB}
+.sizes{display:flex;flex-direction:column;gap:2rem;background:#fff;border-radius:10px;padding:clamp(1rem,3vw,2rem)}
+.sizes img{display:block;height:auto}
+.small{height:40px!important;width:auto}
+.big{width:min(600px,100%)}
+.sizes span{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.6rem}
+</style>
+</head>
+<body>
+<h1>The Pan African Dating Show logo</h1>
+<p class="note">Vector rebuild for approval. The site header still uses the old logo.</p>
+
+<h2>Original, classic vector, flat vector</h2>
+<div class="row">
+  <div class="card cream"><b>Original PNG</b><img src="img/logo-original-reference.webp" width="800" height="414" alt="Original logo"></div>
+  <div class="card cream"><b>Classic vector</b><img src="img/pds-logo-classic.svg" width="1584" height="820" alt="Classic vector logo"></div>
+  <div class="card cream"><b>Flat vector</b><img src="img/pds-logo-flat.svg" width="1584" height="820" alt="Flat vector logo"></div>
+</div>
+
+<h2>On black and on red</h2>
+<div class="row">
+  <div class="card ink"><b>Flat on black</b><img src="img/pds-logo-flat.svg" width="1584" height="820" alt="Flat logo on black"></div>
+  <div class="card ink"><b>Classic on black</b><img src="img/pds-logo-classic.svg" width="1584" height="820" alt="Classic logo on black"></div>
+  <div class="card red"><b>Flat on red</b><img src="img/pds-logo-flat.svg" width="1584" height="820" alt="Flat logo on red"></div>
+  <div class="card red"><b>Classic on red</b><img src="img/pds-logo-classic.svg" width="1584" height="820" alt="Classic logo on red"></div>
+</div>
+
+<h2>Single colour</h2>
+<div class="row">
+  <div class="card cream"><b>Black</b><img src="img/pds-logo-black.svg" width="1584" height="820" alt="Black logo"></div>
+  <div class="card ink"><b>Cream</b><img src="img/pds-logo-cream.svg" width="1584" height="820" alt="Cream logo"></div>
+  <div class="card cream"><b>Red</b><img src="img/pds-logo-red.svg" width="1584" height="820" alt="Red logo"></div>
+  <div class="card red"><b>Cream on red</b><img src="img/pds-logo-cream.svg" width="1584" height="820" alt="Cream logo on red"></div>
+</div>
+
+<h2>Sharp at any size</h2>
+<div class="sizes">
+  <div><span>Header size, 40px tall</span><img class="small" src="img/pds-logo-flat.svg" width="1584" height="820" alt="Flat logo at header size"></div>
+  <div><span>Large, 600px wide</span><img class="big" src="img/pds-logo-flat.svg" width="1584" height="820" alt="Flat logo at 600 pixels wide"></div>
+</div>
+</body>
+</html>
