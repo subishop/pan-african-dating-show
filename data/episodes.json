@@ -1,92 +1,107 @@
 [
- {
-  "id": "QGjc0vPnzTU",
-  "title": "1 Man Speed Dates 30 Women- Part One",
-  "date": "2026-12-15",
-  "short": true
- },
- {
-  "id": "C3bZd1JNtnY",
-  "title": "30 Women Vs. 1 Man| UGANDA",
-  "date": "2026-12-11",
-  "short": false
- },
- {
-  "id": "9ABoPXWt1rA",
-  "title": "Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳",
-  "date": "2026-11-15",
-  "short": true
- },
- {
-  "id": "O1l7qwcUBBk",
-  "title": "Should A Man Have Access To a Woman's Phone? 😔😳😳",
-  "date": "2026-11-14",
-  "short": true
- },
- {
-  "id": "v6dhZ6NeRDM",
-  "title": "Do Men Have More Freedom in Marriage? 🥲🙃",
-  "date": "2026-11-12",
-  "short": true
- },
- {
-  "id": "0IgwKy4hMP4",
-  "title": "I Will Forgive My Partner If He Cheats! 😏",
-  "date": "2026-11-09",
-  "short": true
- },
- {
-  "id": "7zOE5hx_EC4",
-  "title": "She Refuses To Date A Mommy's Boy! 😭😩",
-  "date": "2026-11-01",
-  "short": true
- },
- {
-  "id": "AYEcT8tnVmU",
-  "title": "She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon",
-  "date": "2026-10-31",
-  "short": true
- },
- {
-  "id": "noclhYeC31Y",
-  "title": "She Makes The money But He Wants to Control How Its Spent!! 😳😩",
-  "date": "2026-10-30",
-  "short": true
- },
- {
-  "id": "v_N-KTCRENU",
-  "title": "The PDS Ice Cream Social Event Recap",
-  "date": "2026-10-12",
-  "short": false
- },
- {
-  "id": "Y4kZi6PeTHw",
-  "title": "30 Strangers Popped The Balloon....And THIS HAPPENED",
-  "date": "2026-10-10",
-  "short": true
- },
- {
-  "id": "L9H2xpcOcm0",
-  "title": "30 Strangers Popped The Balloon....and THIS HAPPENED!",
-  "date": "2026-10-08",
-  "short": true
- },
- {
-  "id": "36euEIxNkYM",
-  "title": "Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5",
-  "date": "2026-10-08",
-  "short": false
- },
- {
-  "id": "kGlK7ynqGZQ",
-  "title": "THIS UGANDAN GIRL DID IT TO HIM!!",
-  "date": "2026-06-09",
-  "short": true
- },
- {
-  "id": "5cMC9MGDsRI",
-  "title": "UGANDAN WOMEN WILL SHOCK YOU!",
-  "date": "2026-06-08",
-  "short": true
- }
+  {
+    "id": "QGjc0vPnzTU",
+    "title": "1 Man Speed Dates 30 Women- Part One",
+    "date": "2026-12-15",
+    "short": true,
+    "series": "speed-dates"
+  },
+  {
+    "id": "C3bZd1JNtnY",
+    "title": "30 Women Vs. 1 Man| UGANDA",
+    "date": "2026-12-11",
+    "short": false,
+    "series": "speed-dates"
+  },
+  {
+    "id": "9ABoPXWt1rA",
+    "title": "Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳",
+    "date": "2026-11-15",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "O1l7qwcUBBk",
+    "title": "Should A Man Have Access To a Woman's Phone? 😔😳😳",
+    "date": "2026-11-14",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "v6dhZ6NeRDM",
+    "title": "Do Men Have More Freedom in Marriage? 🥲🙃",
+    "date": "2026-11-12",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "0IgwKy4hMP4",
+    "title": "I Will Forgive My Partner If He Cheats! 😏",
+    "date": "2026-11-09",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "7zOE5hx_EC4",
+    "title": "She Refuses To Date A Mommy's Boy! 😭😩",
+    "date": "2026-11-01",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "AYEcT8tnVmU",
+    "title": "She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon",
+    "date": "2026-10-31",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "noclhYeC31Y",
+    "title": "She Makes The money But He Wants to Control How Its Spent!! 😳😩",
+    "date": "2026-10-30",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "v_N-KTCRENU",
+    "title": "The PDS Ice Cream Social Event Recap",
+    "date": "2026-10-12",
+    "short": false,
+    "series": "event-recaps"
+  },
+  {
+    "id": "Y4kZi6PeTHw",
+    "title": "30 Strangers Popped The Balloon....And THIS HAPPENED",
+    "date": "2026-10-10",
+    "short": true,
+    "series": "pop-the-balloon"
+  },
+  {
+    "id": "L9H2xpcOcm0",
+    "title": "30 Strangers Popped The Balloon....and THIS HAPPENED!",
+    "date": "2026-10-08",
+    "short": true,
+    "series": "pop-the-balloon"
+  },
+  {
+    "id": "36euEIxNkYM",
+    "title": "Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5",
+    "date": "2026-10-08",
+    "short": false,
+    "series": "pop-the-balloon"
+  },
+  {
+    "id": "kGlK7ynqGZQ",
+    "title": "THIS UGANDAN GIRL DID IT TO HIM!!",
+    "date": "2026-06-09",
+    "short": true,
+    "series": "hot-takes"
+  },
+  {
+    "id": "5cMC9MGDsRI",
+    "title": "UGANDAN WOMEN WILL SHOCK YOU!",
+    "date": "2026-06-08",
+    "short": true,
+    "series": "hot-takes"
+  }
 ]

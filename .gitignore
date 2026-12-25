@@ -3,3 +3,22 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+pattern-PDS-original.png
+# Rejected pattern experiments, kept locally until archived, never published
+img/band-fine.svg
+img/doodle-*.svg
+img/emblem-*.svg
+img/flow-*.svg
+img/glyph-*.svg
+img/house-pattern-*.svg
+img/pattern-patchwork.svg
+img/pattern-red.svg
+img/pattern-night.svg
+fonts/cormorant-600.woff2
+tools/make-doodles.py
+tools/make-emblems.py
+tools/make-flow-pattern.py
+tools/make-glyph-patterns.py
+tools/make-house-patterns.py
+tools/make-pattern.py
+tools/__pycache__/

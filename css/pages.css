@@ -1,0 +1,86 @@
+/* The Pan African Dating Show. Page specific styles (About, Privacy, Staff, Not found). Loaded after site.css. */
+
+/* plain page heads (privacy, staff, not found) */
+.page-head{padding:var(--s7) 0 var(--s5)}
+.page-head h1{font-size:var(--t-3xl);line-height:.95;letter-spacing:-.04em;color:var(--red);margin:0 0 var(--s4)}
+.page-head .lead{max-width:36rem}
+.notfound{padding:var(--s8) 0 var(--s7)}
+.notfound h1{font-size:var(--t-hero);line-height:.9;letter-spacing:-.045em;color:var(--red);margin:0 0 var(--s4)}
+.notfound .lead{max-width:30rem;margin-bottom:var(--s5)}
+
+/* shared layout helpers */
+.split{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:56rem){.split{grid-template-columns:1fr 1fr;gap:var(--s8)}.split-wide{grid-template-columns:1.1fr .9fr;align-items:start}}
+.photo{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--ink)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo-wide{aspect-ratio:3/2}
+.photo-arch{aspect-ratio:1/1;border-radius:9rem var(--r-lg) var(--r-lg) var(--r-lg)}
+.about-statement{font-size:var(--t-xl);font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:28rem}
+.section h2{max-width:20ch}
+.story p{max-width:36rem}
+
+/* values */
+.values{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;gap:var(--s4)}
+@media(min-width:48rem){.values{grid-template-columns:repeat(3,1fr);gap:var(--s5)}}
+.value{display:flex;flex-direction:column;min-height:20rem;height:100%;border-radius:var(--r-lg);overflow:hidden}
+.value-red{background:var(--red);color:var(--white)}
+.value-yellow{background:var(--yellow);color:var(--ink)}
+.value-purple{background:var(--purple);color:var(--cream)}
+.value-art{flex:none;height:6.5rem;margin:var(--s3) var(--s3) 0;border-radius:var(--r);background:var(--cream) var(--bp,0 0)/375px auto}
+:root:not(.js) .value-art,[data-takeover].is-in .value-art{background-image:var(--pat-750)}
+.value-body{padding:var(--s5)}
+.value h3{font-size:clamp(2rem,1.4rem + 2.4vw,2.75rem);line-height:.98;letter-spacing:-.035em;margin:0 0 var(--s3)}
+.value p{margin:0}
+@media(min-width:701px){.value-art{background-size:560px auto}:root:not(.js) .value-art,[data-takeover].is-in .value-art{background-image:var(--pat-1500)}}
+
+/* reach */
+.reach-note{margin:var(--s5) 0 0;max-width:34rem}
+.stat-big small a{font-weight:700}
+
+/* Kenganda */
+.panel-pink{background:var(--pink);color:var(--white);border-radius:var(--r-lg);padding:var(--s6) var(--s5);display:grid;gap:var(--s5);align-items:end}
+.panel-pink h2{max-width:14ch;margin:0}
+.panel-pink p{margin:0 0 var(--s4)}
+.panel-pink .eyebrow::before{background:var(--yellow)}
+@media(min-width:56rem){.panel-pink{grid-template-columns:1fr 1fr;padding:var(--s8);gap:var(--s8)}}
+
+/* partner list */
+.ticks{list-style:none;margin:0 0 var(--s5);padding:0;display:grid;gap:var(--s3)}
+.ticks li{position:relative;padding-left:2rem;font-weight:700}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:.9rem;height:.9rem;border-radius:50%;background:var(--red)}
+
+/* form panel (forms that sit on a colour section) */
+.panel{background:var(--ink);color:var(--cream);border-radius:var(--r-lg);padding:var(--s5)}
+@media(min-width:56rem){.panel{padding:var(--s6)}}
+.panel h3{font-size:var(--t-xl);margin:0 0 var(--s4)}
+.panel .form{gap:var(--s4)}
+.panel .form .field{display:grid;gap:var(--s2)}
+.form-two{display:grid;gap:var(--s4)}
+@media(min-width:34rem){.form-two{grid-template-columns:1fr 1fr}}
+.form select,.form textarea{width:100%;border:2px solid transparent;background:var(--cream);color:var(--ink);font:400 var(--t-base) var(--font)}
+.form select{min-height:3rem;padding:0 var(--s4);border-radius:999px}
+.form textarea{min-height:8rem;padding:var(--s3) var(--s4);border-radius:var(--r-sm);resize:vertical;line-height:1.5}
+.form select:focus-visible,.form textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.form .btn{justify-self:start}
+.form-note{margin:0;font-size:var(--t-xs);opacity:.8}
+
+/* contact details */
+.contact-big{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:var(--s4)}
+.contact-big small{display:block;font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.contact-big a,.contact-big address{font-size:clamp(.95rem,.6rem + 1.9vw,1.25rem);font-weight:700;font-style:normal;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact-big a{display:inline-flex;align-items:center;min-height:2.75rem}
+.contact-big a:hover{text-decoration-thickness:3px}
+
+/* privacy */
+.prose{max-width:44rem;padding-bottom:var(--s8)}
+.prose h2{font-size:var(--t-xl);letter-spacing:-.02em;margin:var(--s7) 0 var(--s3);max-width:none}
+.prose ul{margin:0 0 var(--s4);padding-left:1.25rem;display:grid;gap:var(--s2)}
+.prose a{font-weight:700}
+.notice{display:inline-block;margin:0 0 var(--s5);padding:var(--s3) var(--s4);border-radius:var(--r-sm);background:var(--yellow);color:var(--ink);font-weight:700}
+
+/* staff */
+.staff-wait{min-height:40vh;padding-bottom:var(--s8)}
+
+/* redirect pages */
+.redirect{padding:var(--s8) 0}
+.redirect h1{font-size:var(--t-2xl);margin:0 0 var(--s4)}
