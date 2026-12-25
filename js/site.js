@@ -74,7 +74,7 @@
     } else if (nav.contains(d.activeElement) || d.activeElement === d.body) mb.focus({ preventScroll: true });
   }
   if (mb && nav && mx) {
-    behind = $$("main,.site-footer,.skip,.preview-bar,.brand,.nav-cta,.menu-btn");
+    behind = $$("main,.site-footer,.skip,.preview-bar,.brand,.menu-btn");
     mb.addEventListener("click", function () { menu(true); });
     mx.addEventListener("click", function () { menu(false); });
     d.addEventListener("keydown", function (e) {
