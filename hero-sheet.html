@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sip &amp; Spark hero (live prototype)</title>
+<script>
+/* progressive enhancement: hide the animated pieces only if JS is on and motion is allowed */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hero-prep');
+</script>
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Anton;font-display:swap;src:url(fonts/anton.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-italic-500.woff2) format("woff2")}
+html,body{margin:0;background:#0c0a0b}
+body{font-family:Poppins,sans-serif}
+/* review tool: not part of the hero */
+.review{background:#0c0a0b;color:#cfc6b8;padding:18px 20px 28px;font-size:13px;line-height:1.5;border-top:1px solid #2a2427}
+.review b{color:#F4EADB;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.review .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}
+.sw{display:inline-flex;align-items:center;gap:8px;border:1px solid #4a4146;background:transparent;color:#F4EADB;font:inherit;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.sw i{width:14px;height:14px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.3)}
+.sw[aria-pressed=true]{background:#F4EADB;color:#141012;border-color:#F4EADB}
+.replay{background:#E3241F;color:#F4EADB;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-size:12px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+.review p{margin:12px 0 0;max-width:720px;color:#9a9086}
+</style>
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+
+<section class="hero" id="hero" data-low="cream" aria-label="Sip &amp; Spark, Valentine's speed dating party">
+  <div class="stage"><div class="scene">
+
+    <!-- 1 GROUND: flat matte colour (set in .hero), light grain -->
+    <div class="lay ground"></div>
+
+    <!-- 2 DESIGN, TOP HALF: the pattern in a tone just off the ground -->
+    <div class="lay lay-top" data-depth="4"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+
+    <!-- 3 DESIGN, LOWER HALF: the colour layer, from the glass height down -->
+    <div class="lay lay-low" data-depth="10"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+
+    <!-- words behind the people -->
+    <div class="words-back" data-depth="6"><div class="px" style="position:absolute;inset:0">
+      <p class="tag" id="tag"><i></i><span>Valentine&rsquo;s speed dating party</span><i></i></p>
+      <h1 class="name" id="name"><span class="w w-sip">Sip</span><span class="w amp">&amp;</span><span class="w w-spark">Spark</span></h1>
+    </div></div>
+
+    <!-- 4 PEOPLE -->
+    <div class="fig man" data-depth="14" aria-hidden="true"><div class="px"><div class="an"></div></div></div>
+    <div class="fig woman" data-depth="14" aria-hidden="true"><div class="px"><div class="an"></div></div></div>
+
+    <!-- 5 SPARK: centred on the clink -->
+    <div class="spark" data-depth="20" aria-hidden="true"><div class="px" style="position:absolute;inset:0">
+      <svg viewBox="-150 -150 300 300">
+        <defs><radialGradient id="glowg"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC21A" stop-opacity=".45"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></radialGradient></defs>
+        <circle class="glow" r="130" fill="url(#glowg)"/>
+        <g class="burst">
+          <line class="ray" style="--k:0" pathLength="1" x1="0.0" y1="-26.0" x2="0.0" y2="-144.0"/>
+          <line class="ray" style="--k:1" pathLength="1" x1="-7.8" y1="-24.8" x2="-30.7" y2="-97.3"/>
+          <line class="ray" style="--k:1" pathLength="1" x1="7.8" y1="-24.8" x2="30.7" y2="-97.3"/>
+          <line class="ray" style="--k:2" pathLength="1" x1="-14.9" y1="-21.3" x2="-82.6" y2="-118.0"/>
+          <line class="ray" style="--k:2" pathLength="1" x1="14.9" y1="-21.3" x2="82.6" y2="-118.0"/>
+          <line class="ray" style="--k:3" pathLength="1" x1="-20.6" y1="-15.8" x2="-80.9" y2="-62.1"/>
+          <line class="ray" style="--k:3" pathLength="1" x1="20.6" y1="-15.8" x2="80.9" y2="-62.1"/>
+          <line class="ray" style="--k:4" pathLength="1" x1="-24.4" y1="-8.9" x2="-135.3" y2="-49.3"/>
+          <line class="ray" style="--k:4" pathLength="1" x1="24.4" y1="-8.9" x2="135.3" y2="-49.3"/>
+          <path class="ray" style="--k:5" pathLength="1" d="M-15.7 -3.3A16 16 0 0 1 15.7 -3.3" fill="none"/>
+          <circle class="dot" r="3.2"/>
+        </g>
+      </svg>
+    </div></div>
+
+    <!-- 6 WORDS in front -->
+    <div class="floor"></div>
+    <div class="front">
+      <div class="cta-wrap">
+        <a class="cta" href="#tickets">Book your free ticket<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+        <div class="free">Free entry</div>
+      </div>
+      <div class="fact l">Sat 13 Feb 2027</div>
+      <div class="fact r">Onomo Hotel, Kampala</div>
+    </div>
+
+  </div></div>
+
+  <!-- header mock -->
+  <header class="hdr">
+    <img src="img/pds-logo-cream.svg" alt="The Pan African Dating Show">
+    <nav aria-label="Main"><a href="#">Watch</a><a href="#">Events</a><a href="#">Get Cast</a><a href="#">About</a></nav>
+    <span class="burger" aria-label="Menu"><i></i><i></i><i></i></span>
+  </header>
+</section>
+
+<!-- review tool (not part of the hero) -->
+<section class="review" aria-label="Review tool">
+  <b>Review tool</b>
+  <div class="row" id="swatches">
+    <span>Colour layer, lower half:</span>
+    <button class="sw" data-low="cream" aria-pressed="true"><i style="background:#F4EADB"></i>Cream</button>
+    <button class="sw" data-low="red" aria-pressed="false"><i style="background:#E3241F"></i>Red</button>
+    <button class="sw" data-low="yellow" aria-pressed="false"><i style="background:#FFC21A"></i>Yellow</button>
+    <button class="sw" data-low="pink" aria-pressed="false"><i style="background:#C2356B"></i>Pink</button>
+    <button class="replay" id="replay">Replay</button>
+  </div>
+  <p>The two people slide in and clink, and the spark fires at the moment of contact. Move the mouse over the hero (or scroll on a phone) to feel the layers sit at different depths. If the system is set to reduce motion you see the finished frame only.</p>
+</section>
+
+<script src="js/hero.js" defer></script>
+</body>
+</html>
