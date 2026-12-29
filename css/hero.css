@@ -50,18 +50,32 @@
 }
 @container stage (aspect-ratio < 1.05) or (max-width:700px){
   .scene{
-    --u:min(.256410cqw,.128205cqh);                 /* design size 390x780 */
-    --gy:calc(100cqh - 226*var(--u));
-    --ms:calc(284*var(--u)*var(--man-w));
-    --ws:calc(284*var(--u)*var(--woman-w));
-    --sk:.62; --rup:22;
-    --pat-w:calc(560*var(--u)); --lift:70; --pat-cx:.41114;   /* phones: the couple fill the width, so the join sits higher */
-    --tag-y:68; --tag-fs:13; --tag-ls:.1; --tag-gap:10; --side:16;
-    --name-y:94; --name-fs:146;
-    --cta-dy:80; --cta-h:40; --cta-fs:12; --cta-ls:.18; --cta-pad:20;
+    --u:min(.256410cqw,.128205svh);                 /* design size 390x780; svh = the screen, not the (shorter) hero */
+    /* phones: the couple are as large as their faces allow (her ear reaches the screen edge at about 83cqw), and
+       everything else is placed from them: name on their heads, button under their hands */
+    --fig:min(83cqw,40svh);                         /* base figure width */
+    --ms:calc(var(--fig)*var(--man-w));
+    --ws:calc(var(--fig)*var(--woman-w));
+    --clink-overlap:calc(var(--fig)*.012);
+        --name-size:min(19cqw,10svh);                 /* SIP & SPARK on one line */
+    --name-top:118px;                               /* so the tagline sits just under the header */
+    --gy:calc(var(--name-top) + var(--fig)*.444 + var(--name-size)*.9);     /* glass height: their hair meets the foot of the name */
+    --sk:.55; --rup:22;
+    --pat-w:calc(560*var(--u)); --lift:24; --pat-cx:.36;      /* the join sits at the glasses; markings show evenly either side */
+    --tag-fs:13; --tag-ls:.1; --tag-gap:10; --side:16;
+    --cta-h:40; --cta-fs:12; --cta-ls:.18; --cta-pad:20;
     --free-fs:9.5; --free-gap:10;
-    --floor-h:200; --fact-fs:9.5; --fact-w:130; --fact-b:32; --fact-ls:.12; --fact-mg:8;
+    --floor-h:180; --fact-fs:9.5; --fact-w:130; --fact-b:32; --fact-ls:.12; --fact-mg:8;
   }
+}
+
+/* phones: the hero is only as tall as its composition (the next section shows below), so no spare height collects above
+   the tagline. Same numbers as above: --name-top 118px, couple .444 + .8 of --fig, name .9, 3svh under their feet. */
+@media (max-width:700px){
+  .hero{min-height:0;height:calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh)}
+}
+@media (min-width:701px) and (max-aspect-ratio:21/20){   /* portrait tablets: never so short that the desktop layout takes over */
+  .hero{min-height:0;height:max(96vw,calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh))}
 }
 
 /* ===== layers, back to front ===== */
@@ -86,6 +100,11 @@
 .lay-top .pat{--c:var(--top-tone);--o:var(--top-op);-webkit-mask-image:url(../img/hero-lock-dark.webp);mask-image:url(../img/hero-lock-dark.webp)}
 .lay-low{z-index:3}
 .lay-low .pat{--c:var(--low);--o:var(--low-op);-webkit-mask-image:url(../img/hero-lock-bright.webp);mask-image:url(../img/hero-lock-bright.webp)}
+/* while the pattern draws itself (js/hero.js): .ink is a twin of .pat, same mask, filled stroke by stroke on a canvas.
+   The finished .pat waits underneath, all but invisible (not 0, so it is already painted when it takes over). */
+.pat.ink{background:none}
+.pat.ink canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.hero.is-inking .lay .pat:not(.ink){opacity:.002 !important}   /* !important: also beats the spark flash, should the drawing be running late */
 .hero[data-low=cream]{--low:var(--cream);--low-op:.9}
 .hero[data-low=red]{--low:var(--red);--low-op:.95}
 .hero[data-low=yellow]{--low:var(--yellow);--low-op:.95}
@@ -107,10 +126,16 @@
 .name .amp{font-family:Cormorant,serif;font-style:italic;font-weight:500;color:var(--red);text-transform:none;font-size:.82em;position:relative;top:.02em}
 .name .w-spark{justify-self:start;margin-left:.12em}
 @container stage (aspect-ratio < 1.05) or (max-width:700px){
-  .name{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;transform:none;line-height:.92}
-  .name .w-sip{margin:0;letter-spacing:0}
-  .name .amp{font-size:.8em;margin-left:.1em}
-  .name .w-spark{flex-basis:100%;text-align:center;margin:0}
+  .tag{top:calc(var(--name-top) - 28px)}
+  .name{display:flex;justify-content:center;align-items:baseline;transform:none;top:var(--name-top);font-size:var(--name-size)}
+  .name .w-sip{margin:0;letter-spacing:.02em}
+  .name .amp{font-size:.8em;margin:0 .14em}
+  .name .w-spark{margin:0}
+  .hero .cta-wrap{top:calc(var(--gy) + var(--fig)*.21 + 16px)}
+  .hero .cta{width:auto;min-width:calc(var(--cta-w)*var(--u));gap:14px}      /* the words never crowd the arrow */
+  .hero .free{opacity:1;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 6px var(--ink),0 0 6px var(--ink),0 0 12px var(--ink),0 0 12px var(--ink)}
+  /* the cut off feet of the two photos fade out instead of ending on a line */
+  .fig .an{-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
 }
 
 /* people */
