@@ -29,6 +29,9 @@
   scrolled();
   w.addEventListener("scroll", scrolled, { passive: true });
 
+  /* iOS only shows :active (the colour on a tapped path) when something listens for touches. */
+  d.addEventListener("touchstart", function () {}, { passive: true });
+
   /* Full screen menu (below 900px): focus stays inside, Escape closes, the page behind is locked. */
   var menuEl = $("#menu"), openers = $$(".h-menu"), shut = $(".menu-close"), opener = null, behind = [];
   function menu(open) {
@@ -85,7 +88,7 @@
     })(t0);
   }, 0.6);
 
-  /* Entrances that play once (Watch). The hidden start state is only added here, so without JS or with
+  /* Entrances that play once. The hidden start state is only added here, so without JS or with
      reduced motion nothing is ever hidden. */
   if (!rm && "IntersectionObserver" in w) {
     $$("[data-reveal],.w-grid>.clip").forEach(function (el) { el.classList.add("rv-wait"); });
