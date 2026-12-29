@@ -41,21 +41,21 @@
   --ms:calc(500*var(--u)*var(--man-w));
   --ws:calc(500*var(--u)*var(--woman-w));
   --sk:1; --rup:30;
-  --pat-w:calc(900*var(--u)); --pat-x:calc(-100*var(--u)); --pat-y:calc(-60*var(--u));
+  --pat-w:calc(900*var(--u));                      /* width of one pattern repeat */
   --tag-y:96; --tag-fs:22; --tag-ls:.32; --tag-gap:26; --side:48;
   --name-y:134; --name-fs:176;
   --cta-dy:144; --cta-w:250; --cta-h:50; --cta-fs:13; --cta-ls:.2; --cta-pad:24;
   --free-fs:11; --free-gap:12;
   --floor-h:120; --fact-fs:13; --fact-w:200; --fact-b:56; --fact-ls:.16; --fact-mg:12;
 }
-@container stage (aspect-ratio < 1.05), (max-width:700px){
+@container stage (aspect-ratio < 1.05) or (max-width:700px){
   .scene{
     --u:min(.256410cqw,.128205cqh);                 /* design size 390x780 */
     --gy:calc(100cqh - 226*var(--u));
     --ms:calc(284*var(--u)*var(--man-w));
     --ws:calc(284*var(--u)*var(--woman-w));
     --sk:.62; --rup:22;
-    --pat-w:calc(560*var(--u)); --pat-x:calc(-60*var(--u)); --pat-y:0px;
+    --pat-w:calc(560*var(--u)); --lift:70; --pat-cx:.41114;   /* phones: the couple fill the width, so the join sits higher */
     --tag-y:68; --tag-fs:13; --tag-ls:.1; --tag-gap:10; --side:16;
     --name-y:94; --name-fs:146;
     --cta-dy:80; --cta-h:40; --cta-fs:12; --cta-ls:.18; --cta-pad:20;
@@ -69,17 +69,23 @@
 .ground{inset:0;z-index:1}
 .ground::after{content:"";position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .px,.an{position:absolute;inset:0}                  /* px = parallax wrapper, an = load animation wrapper */
+/* The pattern is two interlocking pieces cut from the one drawing: every marking belongs wholly to one of them.
+   hero-lock-dark = the upper piece, hero-lock-bright = the lower piece. Both images are 1508 x 3300, repeat sideways,
+   and share one size and position, so they fit together. In the image, row 2400 is the nominal join (placed at the
+   glass height, --gy) and column 540 (620 on phones, --pat-cx) on the centre line. --lift raises the join on phones.
+   Always move both pieces together. */
 .pat{position:absolute;inset:0;background:var(--c);opacity:var(--o,1);
-  -webkit-mask-image:url(../img/hero-pattern-mask-1500.webp);mask-image:url(../img/hero-pattern-mask-1500.webp);
-  -webkit-mask-repeat:repeat;mask-repeat:repeat;
+  -webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;
   -webkit-mask-size:var(--pat-w) auto;mask-size:var(--pat-w) auto;
+  --mx:calc(var(--cx) + 60*var(--u) - var(--pat-w)*var(--pat-cx,.35809));
+  --my:calc(var(--gy) - var(--lift,0)*var(--u) + 60*var(--u) - var(--pat-w)*1.59151);
   -webkit-mask-position:var(--mx) var(--my);mask-position:var(--mx) var(--my)}
-/* top half: a quiet tone just above the ground */
-.lay-top{z-index:2;left:calc(-40*var(--u));right:calc(-40*var(--u));top:calc(-60*var(--u));height:calc(var(--gy) + 60*var(--u) + 90*var(--u))}
-.lay-top .pat{--c:var(--top-tone);--o:var(--top-op);--mx:calc(var(--pat-x) + 40*var(--u));--my:calc(var(--pat-y) + 60*var(--u))}
-/* lower half: the colour layer, starts exactly at the glass height */
-.lay-low{z-index:3;left:calc(-40*var(--u));right:calc(-40*var(--u));top:var(--gy);bottom:calc(-60*var(--u))}
-.lay-low .pat{--c:var(--low);--o:var(--low-op);--mx:calc(var(--pat-x) + 40*var(--u));--my:calc(var(--pat-y) - var(--gy))}
+/* both layers cover the whole hero plus a bleed for the parallax: nothing is clipped inside the picture */
+.lay-top,.lay-low{inset:calc(-60*var(--u))}
+.lay-top{z-index:2}
+.lay-top .pat{--c:var(--top-tone);--o:var(--top-op);-webkit-mask-image:url(../img/hero-lock-dark.webp);mask-image:url(../img/hero-lock-dark.webp)}
+.lay-low{z-index:3}
+.lay-low .pat{--c:var(--low);--o:var(--low-op);-webkit-mask-image:url(../img/hero-lock-bright.webp);mask-image:url(../img/hero-lock-bright.webp)}
 .hero[data-low=cream]{--low:var(--cream);--low-op:.9}
 .hero[data-low=red]{--low:var(--red);--low-op:.95}
 .hero[data-low=yellow]{--low:var(--yellow);--low-op:.95}
@@ -100,7 +106,7 @@
 .name .w-sip{justify-self:end;margin-right:.04em;letter-spacing:.08em}
 .name .amp{font-family:Cormorant,serif;font-style:italic;font-weight:500;color:var(--red);text-transform:none;font-size:.82em;position:relative;top:.02em}
 .name .w-spark{justify-self:start;margin-left:.12em}
-@container stage (aspect-ratio < 1.05), (max-width:700px){
+@container stage (aspect-ratio < 1.05) or (max-width:700px){
   .name{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;transform:none;line-height:.92}
   .name .w-sip{margin:0;letter-spacing:0}
   .name .amp{font-size:.8em;margin-left:.1em}
@@ -146,7 +152,7 @@
 .fact.l{left:calc(var(--side)*var(--u))}
 .fact.r{right:calc(var(--side)*var(--u));text-align:right}
 /* a soft dark floor under the facts so cream text reads over the bright colour layer */
-.floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(20,16,18,.82),rgba(20,16,18,.5) 45%,rgba(20,16,18,0))}
+.floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(20,16,18,.9),rgba(20,16,18,.72) 48%,rgba(20,16,18,0))}
 
 /* header mock (replace with the real site header) */
 .hdr{position:absolute;left:0;top:0;right:0;z-index:30;height:84px;padding:0 48px;display:flex;align-items:center;justify-content:space-between}

@@ -8,6 +8,7 @@
   /* ===== timing and depth config ===== */
   var CFG = {
     contact: 1120,            // ms from start: the glasses touch (also when the spark fires)
+    lockDur: 950,             // ms: the two pattern pieces have locked together by now
     slideStart: 350,          // ms: the people start sliding in
     slideDur: 1100,           // ms: whole slide + settle
     contactAt: 0.70,          // fraction of slideDur at which the glasses touch
@@ -58,9 +59,14 @@
     var fill = { fill: 'both' };
     function opt(delay, dur, easing) { return { delay: delay, duration: dur, easing: easing || EASE_OUT, fill: 'both' }; }
 
-    /* 1 the two pattern layers ease in: top drifts down, lower rises */
-    A($('.lay-top .an'), [{ opacity: 0, transform: 'translate3d(0,-28px,0)' }, { opacity: 1, transform: 'none' }], opt(0, 1000));
-    A($('.lay-low .an'), [{ opacity: 0, transform: 'translate3d(0,38px,0)' }, { opacity: 1, transform: 'none' }], opt(80, 1000));
+    /* 1 the two pattern pieces start apart and slide together, locked before the people arrive */
+    function lock(el, from) {
+      A(el, [{ opacity: 0, transform: 'translate3d(0,' + from + 'px,0)' }, { opacity: 1, offset: .55 }, { opacity: 1, transform: 'none' }],
+        opt(0, CFG.lockDur, 'cubic-bezier(.5,0,.2,1)'));
+    }
+    var k0 = Math.max(.6, Math.min(1.3, hr.height / 800));
+    lock($('.lay-top .an'), -36 * k0);
+    lock($('.lay-low .an'), 48 * k0);
 
     /* 2 tagline and name */
     var tag = $('#tag');
