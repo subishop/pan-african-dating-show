@@ -22,15 +22,19 @@
 }
 
 /* ===== palette ===== */
-.hero{
+.ss-hero{
   --ground:#141012; --top-tone:#241f22; --top-op:1;
   --cream:#F4EADB; --red:#E3241F; --yellow:#FFC21A; --pink:#C2356B;
   --low:var(--cream); --low-op:.9;
   --ink:#141012;
 }
 
-.hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;background:var(--ground);color:var(--cream);font-family:Poppins,sans-serif;isolation:isolate}
-.hero *{box-sizing:border-box}
+.ss-hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;background:var(--ground);color:var(--cream);font-family:Poppins,sans-serif;isolation:isolate}
+.ss-hero *{box-sizing:border-box}
+/* hold the preview's text settings whatever the page's own stylesheet says */
+.ss-hero{font-size:medium;line-height:normal;letter-spacing:normal}
+.ss-hero .name{letter-spacing:normal}
+.ss-hero :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .stage{position:absolute;inset:0;container:stage/size}
 .scene{position:absolute;inset:0;
   /* design size 1440x780 (desktop). --u is one design pixel at the current size. */
@@ -72,10 +76,10 @@
 /* phones: the hero is only as tall as its composition (the next section shows below), so no spare height collects above
    the tagline. Same numbers as above: --name-top 118px, couple .444 + .8 of --fig, name .9, 3svh under their feet. */
 @media (max-width:700px){
-  .hero{min-height:0;height:calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh)}
+  .ss-hero{min-height:0;height:calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh)}
 }
 @media (min-width:701px) and (max-aspect-ratio:21/20){   /* portrait tablets: never so short that the desktop layout takes over */
-  .hero{min-height:0;height:max(96vw,calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh))}
+  .ss-hero{min-height:0;height:max(96vw,calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh))}
 }
 
 /* ===== layers, back to front ===== */
@@ -104,11 +108,11 @@
    The finished .pat waits underneath, all but invisible (not 0, so it is already painted when it takes over). */
 .pat.ink{background:none}
 .pat.ink canvas{position:absolute;left:0;top:0;width:100%;height:100%}
-.hero.is-inking .lay .pat:not(.ink){opacity:.002 !important}   /* !important: also beats the spark flash, should the drawing be running late */
-.hero[data-low=cream]{--low:var(--cream);--low-op:.9}
-.hero[data-low=red]{--low:var(--red);--low-op:.95}
-.hero[data-low=yellow]{--low:var(--yellow);--low-op:.95}
-.hero[data-low=pink]{--low:var(--pink);--low-op:.95}
+.ss-hero.is-inking .lay .pat:not(.ink){opacity:.002 !important}   /* !important: also beats the spark flash, should the drawing be running late */
+.ss-hero[data-low=cream]{--low:var(--cream);--low-op:.9}
+.ss-hero[data-low=red]{--low:var(--red);--low-op:.95}
+.ss-hero[data-low=yellow]{--low:var(--yellow);--low-op:.95}
+.ss-hero[data-low=pink]{--low:var(--pink);--low-op:.95}
 
 /* names and tagline: between the pattern and the people */
 .words-back{position:absolute;inset:0;z-index:4}
@@ -131,9 +135,9 @@
   .name .w-sip{margin:0;letter-spacing:.02em}
   .name .amp{font-size:.8em;margin:0 .14em}
   .name .w-spark{margin:0}
-  .hero .cta-wrap{top:calc(var(--gy) + var(--fig)*.21 + 16px)}
-  .hero .cta{width:auto;min-width:calc(var(--cta-w)*var(--u));gap:14px}      /* the words never crowd the arrow */
-  .hero .free{opacity:1;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 6px var(--ink),0 0 6px var(--ink),0 0 12px var(--ink),0 0 12px var(--ink)}
+  .ss-hero .cta-wrap{top:calc(var(--gy) + var(--fig)*.21 + 16px)}
+  .ss-hero .cta{gap:14px}      /* the words never crowd the arrow */
+  .ss-hero .free{opacity:1;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 6px var(--ink),0 0 6px var(--ink),0 0 12px var(--ink),0 0 12px var(--ink)}
   /* the cut off feet of the two photos fade out instead of ending on a line */
   .fig .an{-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
 }
@@ -147,7 +151,7 @@
   left:calc(var(--cx) + var(--clink-overlap) - var(--man-fx)*var(--ms));top:calc(var(--gy) - var(--man-fy)*var(--ms)*var(--man-ar))}
 .fig.woman{width:var(--ws);height:calc(var(--ws)*var(--woman-ar));
   left:calc(var(--cx) - var(--clink-overlap) - var(--woman-fx)*var(--ws));top:calc(var(--gy) - var(--woman-fy)*var(--ws)*var(--woman-ar))}
-.hero.shadow .fig .an{filter:drop-shadow(0 0 calc(14*var(--u)) rgba(20,16,18,.55))}
+.ss-hero.shadow .fig .an{filter:drop-shadow(0 0 calc(14*var(--u)) rgba(20,16,18,.55))}
 
 /* the spark: centred on the clink, above the people */
 .spark{position:absolute;z-index:8;pointer-events:none;overflow:visible;
@@ -163,7 +167,7 @@
 .front{position:absolute;inset:0;z-index:10}
 .cta-wrap{position:absolute;left:0;right:0;top:calc(var(--gy) + var(--cta-dy)*var(--u));display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .cta{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
-  width:calc(var(--cta-w)*var(--u));height:calc(var(--cta-h)*var(--u));padding:0 calc(var(--cta-pad)*var(--u));
+  box-sizing:border-box;min-width:calc(var(--cta-w)*var(--u));gap:calc(14*var(--u));height:calc(var(--cta-h)*var(--u));padding:0 calc(var(--cta-pad)*var(--u));
   background:var(--red);color:var(--cream);font-weight:500;font-size:max(11px,calc(var(--cta-fs)*var(--u)));letter-spacing:calc(var(--cta-ls)*1em);
   text-transform:uppercase;white-space:nowrap;border-radius:2px;text-decoration:none;transition:background .2s}
 .cta:hover{background:#f03a35}
@@ -179,23 +183,13 @@
 /* a soft dark floor under the facts so cream text reads over the bright colour layer */
 .floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(20,16,18,.9),rgba(20,16,18,.72) 48%,rgba(20,16,18,0))}
 
-/* header mock (replace with the real site header) */
-.hdr{position:absolute;left:0;top:0;right:0;z-index:30;height:84px;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
-.hdr img{height:44px;width:auto;display:block}
-.hdr nav{display:flex;gap:38px;font-weight:500;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
-.hdr nav a{color:inherit;text-decoration:none}
-.burger{display:none;flex-direction:column;gap:6px}.burger i{display:block;width:26px;height:1.5px;background:currentColor}
-@media (max-width:760px){
-  .hdr{height:60px;padding:0 16px}.hdr img{height:32px}.hdr nav{display:none}.burger{display:flex}
-}
-
 /* ===== load sequence: JS-free default is the final frame. JS adds .hero-prep until it has started the animations ===== */
-.hero-prep .hero .an,.hero-prep .hero .tag,.hero-prep .hero .tag i,.hero-prep .hero .name .w,.hero-prep .hero .cta-wrap,.hero-prep .hero .fact,.hero-prep .hero .floor{opacity:0}
-.hero-prep .hero .ray,.hero-prep .hero .dot,.hero-prep .hero .glow{opacity:0}
-.hero.is-animating .an,.hero.is-animating .ray,.hero.is-animating .glow{will-change:transform,opacity}
-.hero.is-moving .px{will-change:transform}
+.hero-prep .ss-hero .an,.hero-prep .ss-hero .tag,.hero-prep .ss-hero .tag i,.hero-prep .ss-hero .name .w,.hero-prep .ss-hero .cta-wrap,.hero-prep .ss-hero .fact,.hero-prep .ss-hero .floor{opacity:0}
+.hero-prep .ss-hero .ray,.hero-prep .ss-hero .dot,.hero-prep .ss-hero .glow{opacity:0}
+.ss-hero.is-animating .an,.ss-hero.is-animating .ray,.ss-hero.is-animating .glow{will-change:transform,opacity}
+.ss-hero.is-moving .px{will-change:transform}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-prep .hero .an,.hero-prep .hero .tag,.hero-prep .hero .tag i,.hero-prep .hero .name .w,.hero-prep .hero .cta-wrap,.hero-prep .hero .fact,.hero-prep .hero .floor,
-  .hero-prep .hero .ray,.hero-prep .hero .dot,.hero-prep .hero .glow{opacity:1}
+  .hero-prep .ss-hero .an,.hero-prep .ss-hero .tag,.hero-prep .ss-hero .tag i,.hero-prep .ss-hero .name .w,.hero-prep .ss-hero .cta-wrap,.hero-prep .ss-hero .fact,.hero-prep .ss-hero .floor,
+  .hero-prep .ss-hero .ray,.hero-prep .ss-hero .dot,.hero-prep .ss-hero .glow{opacity:1}
 }

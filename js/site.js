@@ -19,104 +19,43 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  /* Header, phone menu and the page change. Every internal header, footer or door link
-     zooms into one shape of the pattern; the new page opens out of the same colour (css: html.tin). */
-  var head = $(".site-header"), mb = $(".menu-btn"), nav = $("#nav"), mx = $(".menu-x"), root = d.documentElement,
-    base = (d.currentScript || {}).src, zl, zc, ready = 0, busy = 0, mox = 0, behind = [];
-  base = base ? base.replace(/js\/[^\/]*$/, "") : "";
-  function scrolled() { if (head) head.classList.toggle("scrolled", w.scrollY > 40); }
+  /* Header: one class says whether the page is scrolled. Two thresholds so it cannot flicker. */
+  var root = d.documentElement, head = $(".site-header");
+  function scrolled() {
+    if (!head) return;
+    var on = head.classList.contains("scrolled"), y = w.scrollY;
+    if (on ? y < 24 : y > 48) head.classList.toggle("scrolled", !on);
+  }
   scrolled();
   w.addEventListener("scroll", scrolled, { passive: true });
 
-  /* A point deep inside a solid shape of each colour (tools/find-zoom-points.py), as fractions of the tile. */
-  var Z = { red: [0.3033, 0.2991], black: [0.254, 0.1365], pink: [0.1267, 0.1983], purple: [0.3573, 0.4178], yellow: [0.842, 0.7959], cream: [0.778, 0.5398] };
-  var D = { watch: ["red", "Watch"], events: ["yellow", "Events"], cast: ["purple", "Get Cast"], about: ["pink", "About"], spark: ["black", "Sip and Spark"], home: ["cream", "Home"], privacy: ["cream", "Privacy"], staff: ["cream", "Staff"] };
-  var K = { watch: "watch", "events/sip-and-spark": "spark", events: "events", "get-cast": "cast", about: "about", privacy: "privacy", staff: "staff" };
-  function tile() { var W = w.innerWidth > 700 ? 700 : 375; return [W, W * 2073 / 1500]; }
-  function prep() {
-    if (ready) return;
-    ready = 1;
-    var i = new Image();
-    i.onload = function () { ready = 2; };
-    i.src = base + "img/pds-pattern-multi-cream-" + (w.innerWidth > 700 ? "1500" : "750") + ".webp";
-  }
-  function layers() {
-    if (zc) return;
-    zl = d.createElement("div"); zl.className = "zl";
-    zc = d.createElement("div"); zc.className = "zc"; zc.innerHTML = "<b></b>";
-    zl.setAttribute("aria-hidden", "true"); zc.setAttribute("aria-hidden", "true");
-  }
-  function lay(ox, oy) {
-    zl.style.setProperty("--tw", tile()[0] + "px");
-    zl.style.setProperty("--ox", ox + "px");
-    zl.style.setProperty("--oy", oy + "px");
-  }
-  ["pointerdown", "mouseover", "focusin"].forEach(function (n) { if (head) head.addEventListener(n, prep, { once: true, passive: true }); });
-  w.addEventListener("load", function () { setTimeout(function () { (w.requestIdleCallback || setTimeout)(prep); }, 1500); });
-
-  /* Phone menu: the pattern colours in from grey, focus stays inside, Escape closes, the page behind is locked. */
+  /* Full screen menu (below 900px): focus stays inside, Escape closes, the page behind is locked. */
+  var menuEl = $("#menu"), openers = $$(".h-menu"), shut = $(".menu-close"), opener = null, behind = [];
   function menu(open) {
-    if (!mb || !nav) return;
-    if (open === nav.classList.contains("open")) return;
-    mb.setAttribute("aria-expanded", open);
-    nav.classList.toggle("open", open);
+    if (!menuEl || open === menuEl.classList.contains("open")) return;
+    if (open) menuEl.classList.add("used");
+    openers.forEach(function (b) { b.setAttribute("aria-expanded", open); });
+    menuEl.classList.toggle("open", open);
     root.classList.toggle("menu-open", open);
     behind.forEach(function (el) { el.inert = open; });
-    if (open) {
-      layers(); prep();
-      zl.className = "zl in-menu";
-      zl.style.cssText = "";
-      mox = (w.innerWidth - tile()[0]) / 2;
-      lay(mox, 0);
-      nav.insertBefore(zl, nav.firstChild);
-      if (!rm) zl.animate({ filter: ["grayscale(1)", "grayscale(0)"] }, { duration: 400, easing: "ease-out" });
-      mx.focus({ preventScroll: true });
-    } else if (nav.contains(d.activeElement) || d.activeElement === d.body) mb.focus({ preventScroll: true });
+    if (open) shut.focus({ preventScroll: true });
+    else if (opener) opener.focus({ preventScroll: true });
   }
-  if (mb && nav && mx) {
-    behind = $$("main,.site-footer,.skip,.preview-bar,.brand,.menu-btn");
-    mb.addEventListener("click", function () { menu(true); });
-    mx.addEventListener("click", function () { menu(false); });
+  if (menuEl && shut) {
+    behind = $$("main,.site-footer,.skip,.preview-bar,.h-top,.h-float,.tbar");
+    openers.forEach(function (b) { b.addEventListener("click", function () { opener = b; menu(true); }); });
+    shut.addEventListener("click", function () { menu(false); });
+    menuEl.addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
     d.addEventListener("keydown", function (e) {
-      if (!nav.classList.contains("open")) return;
+      if (!menuEl.classList.contains("open")) return;
       if (e.key === "Escape") return menu(false);
       if (e.key !== "Tab") return;
-      var f = $$("a,button", nav).filter(function (n) { return n.offsetParent; }), a = d.activeElement;
-      if (e.shiftKey && (a === f[0] || !nav.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && (a === f[f.length - 1] || !nav.contains(a))) { e.preventDefault(); f[0].focus(); }
+      var f = $$("a,button", menuEl), a = d.activeElement;
+      if (e.shiftKey && (a === f[0] || !menuEl.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (a === f[f.length - 1] || !menuEl.contains(a))) { e.preventDefault(); f[0].focus(); }
     });
-    w.matchMedia("(min-width:56rem)").addEventListener("change", function (e) { if (e.matches) menu(false); });
-  }
-
-  /* The zoom: the pattern scales up around a point inside a shape of the page's colour, then the solid colour
-     and the page name fade in, then the browser goes to the page. */
-  function dive(href, key) {
-    var c = D[key], z = Z[c[0]], vw = w.innerWidth, vh = w.innerHeight, t = tile(), m = nav && nav.classList.contains("open"), ox, oy, px, py, out, gone = 0;
-    function go() { if (!gone) { gone = 1; w.location.href = href; } }
-    layers(); busy = 1;
-    zc.className = "zc tin-" + c[0];
-    zc.firstChild.textContent = c[1];
-    d.body.appendChild(zc);
-    if (m) { ox = mox; oy = 0; out = $$("ul,.menu-foot,.menu-x", nav); }
-    else {
-      ox = vw / 2 - z[0] * t[0]; oy = vh / 2 - z[1] * t[1];
-      zl.className = "zl";
-      zl.style.visibility = ready < 2 ? "hidden" : "";
-      lay(ox, oy);
-      d.body.appendChild(zl);
-      zl.animate({ opacity: [0, 1] }, { duration: 120, fill: "both" });
-    }
-    /* the copy of the point that sits nearest the middle of the screen */
-    px = ox + z[0] * t[0]; py = oy + z[1] * t[1];
-    px += Math.round((vw / 2 - px) / t[0]) * t[0]; py += Math.round((vh / 2 - py) / t[1]) * t[1];
-    zl.style.transformOrigin = px + "px " + py + "px";
-    zl.style.willChange = "transform";
-    if (out) out.forEach(function (n) { n.animate({ opacity: [1, 0] }, { duration: 140, fill: "both" }); });
-    zl.animate({ transform: ["scale(1)", "scale(15)"] }, { duration: 560, easing: "cubic-bezier(.55,.05,.9,.5)", fill: "both" });
-    zc.animate({ opacity: [0, 1] }, { duration: 200, delay: 340, fill: "both" });
-    zc.firstChild.animate({ opacity: [0, 1], transform: ["scale(.9)", "scale(1)"] }, { duration: 220, delay: 380, easing: "ease-out", fill: "both" }).onfinish = go;
-    try { sessionStorage.pdsT = c[0] + "|" + c[1] + "|" + Date.now(); } catch (_) { }
-    setTimeout(go, 2500);
+    w.matchMedia("(min-width:900px)").addEventListener("change", function (e) { if (e.matches) menu(false); });
+    w.addEventListener("pageshow", function (e) { if (e.persisted) menu(false); });
   }
 
   /* 1. Colour takeover: a circle grows from the section's eyebrow dot. */
@@ -169,23 +108,6 @@
       a.parentNode.replaceChild(f, a);
       return;
     }
-
-    /* 2. Page change: header, footer and door links dive into the pattern. */
-    if ((a = t.closest("a")) && !busy && !rm && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && !a.target && !a.hasAttribute("download") && (a.matches(".door") || a.closest(".site-header,.site-footer"))) {
-      var u = new URL(a.href, w.location.href), k = u.pathname.match(/\/(watch|events\/sip-and-spark|events|get-cast|about|privacy|staff)(\/|$)/);
-      if (u.origin === w.location.origin && u.pathname !== w.location.pathname) {
-        e.preventDefault();
-        return dive(a.href, k ? K[k[1]] : "home");
-      }
-    }
-    if (a && nav && nav.contains(a) && !a.target) menu(false);
-  });
-  w.addEventListener("pageshow", function (e) {
-    if (!e.persisted) return;
-    busy = 0;
-    try { sessionStorage.removeItem("pdsT"); } catch (_) { }
-    if (zc) { zc.remove(); if (zl && zl.parentNode === d.body) zl.remove(); }
-    menu(false);
   });
 
   /* 6. Forms: one function for every form that has data-form. */

@@ -4,60 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Pan African Dating Show | East Africa's biggest platform for singles</title>
-<meta name="description" content="Dating shows on YouTube and real nights out in Kampala. Get your free ticket to Sip and Spark, the Valentine's singles night on Saturday 13 February 2027.">
-<meta name="theme-color" content="#F4EADB">
+<meta name="description" content="Dating shows on YouTube and real nights out in Kampala. Get your free ticket to Sip &amp; Spark, the Valentine's singles night on Saturday 13 February 2027.">
+<meta name="theme-color" content="#141012">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Pan African Dating Show">
 <meta property="og:title" content="The Pan African Dating Show | East Africa's biggest platform for singles">
-<meta property="og:description" content="Dating shows on YouTube and real nights out in Kampala. Get your free ticket to Sip and Spark on Saturday 13 February 2027.">
+<meta property="og:description" content="Dating shows on YouTube and real nights out in Kampala. Get your free ticket to Sip &amp; Spark on Saturday 13 February 2027.">
 <meta property="og:image" content="https://subishop.github.io/pan-african-dating-show/img/event-valentines-2026-05-1280.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-c-man-900.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="img/hero-c-woman-900.webp" as="image" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="img/hero-c-man.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" href="img/hero-c-woman.webp" as="image" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" href="img/hero-lock-bright.webp" as="image" crossorigin>
+<link rel="preload" href="img/hero-lock-dark.webp" as="image" crossorigin>
+<link rel="preload" href="data/hero-strokes.json" as="fetch" crossorigin media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="css/site.css">
-<script>var h=document.documentElement,t;h.className="js";try{t=sessionStorage.pdsT.split("|");sessionStorage.removeItem("pdsT");if(Date.now()-t[2]<5e3){h.className+=" tin tin-"+t[0];h.setAttribute("data-tn",t[1])}}catch(e){}</script>
+<link rel="stylesheet" href="css/hero.css">
+<script>var h=document.documentElement;h.className="js";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("hero-prep")</script>
 <script src="js/site.js" defer></script>
+<script src="js/hero.js" defer onerror="document.documentElement.classList.remove('hero-prep')"></script>
 </head>
-<body>
+<body class="home" data-head="dark">
 <a class="skip" href="#main">Skip to content</a>
 <!-- header:start (copy from here to header:end onto every page; on pages in a folder, add ../ to every href and src) -->
 <div class="preview-bar" role="note">Preview site. Some numbers, details and forms are stand ins.</div>
-<header class="site-header"><div class="wrap bar">
-<a class="brand" href="./"><img src="img/pds-logo-classic.svg" width="200" height="104" alt="The Pan African Dating Show, home"></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="nav" aria-label="Main">
-<button class="menu-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<ul>
-<li class="n-watch"><a href="watch/">Watch</a></li>
-<li class="n-events"><a href="events/">Events</a></li>
-<li class="n-cast"><a href="get-cast/">Get Cast</a></li>
-<li class="n-about"><a href="about/">About</a></li>
-</ul>
-<div class="menu-foot"><a class="mf-event" href="events/sip-and-spark/">Sip and Spark<small>Saturday 13 February 2027</small></a><a href="https://wa.me/256762709055" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/thepanafricandatingshow" target="_blank" rel="noopener">Instagram</a></div>
+<header class="site-header">
+<nav class="h-top h-nav" aria-label="Main">
+<ul class="h-l"><li><a href="watch/"><span>Watch</span></a></li><li><a href="events/"><span>Events</span></a></li></ul>
+<a class="h-logo" href="./"><img src="img/pds-logo-cream.svg" width="1584" height="820" alt="The Pan African Dating Show, home"></a>
+<ul class="h-r"><li><a href="get-cast/"><span>Get Cast</span></a></li><li><a href="about/"><span>About</span></a></li></ul>
+<button class="h-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </nav>
-</div></header>
+<nav class="h-float h-nav" aria-label="Main">
+<a class="h-logo" href="./"><img src="img/pds-logo-cream.svg" width="1584" height="820" alt="The Pan African Dating Show, home"></a>
+<ul><li><a href="watch/"><span>Watch</span></a></li><li><a href="events/"><span>Events</span></a></li><li><a href="get-cast/"><span>Get Cast</span></a></li><li><a href="about/"><span>About</span></a></li></ul>
+<button class="h-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</nav>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+<span class="menu-pat" aria-hidden="true"></span>
+<div class="menu-top"><a class="h-logo" href="./"><img loading="lazy" src="img/pds-logo-cream.svg" width="1584" height="820" alt="The Pan African Dating Show, home"></a><button class="menu-close" type="button">Close</button></div>
+<nav aria-label="Menu pages"><ul><li><a href="watch/">Watch</a></li><li><a href="events/">Events</a></li><li><a href="get-cast/">Get Cast</a></li><li><a href="about/">About</a></li></ul></nav>
+<div class="menu-foot"><a class="mf-event" href="events/sip-and-spark/">Sip &amp; Spark, Sat 13 Feb</a><div><a href="https://wa.me/256762709055" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/thepanafricandatingshow" target="_blank" rel="noopener">Instagram</a></div></div>
+</div>
+</header>
 <!-- header:end -->
 
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-h">
-<div class="wrap">
-<div class="hero-copy">
-<p class="eyebrow">Valentine's singles speed dating</p>
-<h1 id="hero-h">Sip and Spark</h1>
-<p class="hero-when"><strong>Saturday 13 February 2027.</strong> SABA Restaurant and Terrace, Onomo Hotel, Kampala.</p>
-<p class="hero-hook">The night before Valentine's. Every guest gets a number. Someone in the room shares yours.</p>
-<div class="hero-cta">
-<a class="btn btn-red" href="events/sip-and-spark/#tickets">Get your free ticket</a>
-<a class="link-arrow" href="events/sip-and-spark/#night">What happens on the night</a>
-</div>
-</div>
-<div class="hero-art">
-<div class="hero-photo"><img src="img/event-valentines-2026-05-640.webp" srcset="img/event-valentines-2026-05-640.webp 640w, img/event-valentines-2026-05-1280.webp 1280w" sizes="(min-width: 56rem) 400px, 230px" width="640" height="800" fetchpriority="high" decoding="async" alt="Two guests in green African print dresses smiling at the Valentine's singles night in 2026"></div>
-<p class="date-disc" aria-hidden="true"><span>Sat</span><b>13</b><span>Feb</span></p>
-</div>
-</div>
+<section class="ss-hero" id="hero" data-low="cream" aria-label="Sip &amp; Spark">
+  <div class="stage"><div class="scene">
+
+    <!-- 1 GROUND: flat matte colour (set in .hero), light grain -->
+    <div class="lay ground"></div>
+
+    <!-- 2 DESIGN, UPPER PIECE: whole markings in a tone just off the ground -->
+    <div class="lay lay-top" data-depth="4"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+
+    <!-- 3 DESIGN, LOWER PIECE: the other markings in the colour, interlocking with the upper piece -->
+    <div class="lay lay-low" data-depth="6"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+
+    <!-- words behind the people -->
+    <div class="words-back" data-depth="6"><div class="px" style="position:absolute;inset:0">
+      <p class="tag" id="tag" aria-hidden="true"><i></i><span>Valentine&rsquo;s speed dating party</span><i></i></p>
+      <h1 class="name" id="name"><span class="sr">Sip &amp; Spark, Valentine's speed dating party</span><span aria-hidden="true" class="w w-sip">Sip</span><span aria-hidden="true" class="w amp">&amp;</span><span aria-hidden="true" class="w w-spark">Spark</span></h1>
+    </div></div>
+
+    <!-- 4 PEOPLE -->
+    <div class="fig man" data-depth="14" aria-hidden="true"><div class="px"><div class="an"></div></div></div>
+    <div class="fig woman" data-depth="14" aria-hidden="true"><div class="px"><div class="an"></div></div></div>
+
+    <!-- 5 SPARK: centred on the clink -->
+    <div class="spark" data-depth="20" aria-hidden="true"><div class="px" style="position:absolute;inset:0">
+      <svg viewBox="-150 -150 300 300">
+        <defs><radialGradient id="glowg"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC21A" stop-opacity=".45"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></radialGradient></defs>
+        <circle class="glow" r="130" fill="url(#glowg)"/>
+        <g class="burst">
+          <line class="ray" style="--k:0" pathLength="1" x1="0.0" y1="-26.0" x2="0.0" y2="-144.0"/>
+          <line class="ray" style="--k:1" pathLength="1" x1="-7.8" y1="-24.8" x2="-30.7" y2="-97.3"/>
+          <line class="ray" style="--k:1" pathLength="1" x1="7.8" y1="-24.8" x2="30.7" y2="-97.3"/>
+          <line class="ray" style="--k:2" pathLength="1" x1="-14.9" y1="-21.3" x2="-82.6" y2="-118.0"/>
+          <line class="ray" style="--k:2" pathLength="1" x1="14.9" y1="-21.3" x2="82.6" y2="-118.0"/>
+          <line class="ray" style="--k:3" pathLength="1" x1="-20.6" y1="-15.8" x2="-80.9" y2="-62.1"/>
+          <line class="ray" style="--k:3" pathLength="1" x1="20.6" y1="-15.8" x2="80.9" y2="-62.1"/>
+          <line class="ray" style="--k:4" pathLength="1" x1="-24.4" y1="-8.9" x2="-135.3" y2="-49.3"/>
+          <line class="ray" style="--k:4" pathLength="1" x1="24.4" y1="-8.9" x2="135.3" y2="-49.3"/>
+          <path class="ray" style="--k:5" pathLength="1" d="M-15.7 -3.3A16 16 0 0 1 15.7 -3.3" fill="none"/>
+          <circle class="dot" r="3.2"/>
+        </g>
+      </svg>
+    </div></div>
+
+    <!-- 6 WORDS in front -->
+    <div class="floor"></div>
+    <div class="front">
+      <div class="cta-wrap">
+        <a class="cta" href="events/sip-and-spark/#tickets">Book your free ticket<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+        <div class="free">Free entry</div>
+      </div>
+      <div class="fact l">Sat 13 Feb 2027</div>
+      <div class="fact r">Onomo Hotel, Kampala</div>
+    </div>
+
+  </div></div>
 </section>
 
 <section class="section" data-takeover="red" aria-labelledby="show-h">

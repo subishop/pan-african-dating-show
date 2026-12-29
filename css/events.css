@@ -1,4 +1,4 @@
-/* Events, Sip and Spark and the thanks page. Loaded after site.css. */
+/* Events, Sip & Spark and the thanks page. Loaded after site.css. */
 
 /* ---------- shared bits ---------- */
 .pg-hero{padding:var(--s6) 0 var(--s7)}
@@ -45,7 +45,7 @@
 .never-cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
 @media(min-width:56rem){.never-in{grid-template-columns:1.2fr .8fr;gap:var(--s7)}.never-cta{justify-content:flex-end}}
 
-/* ---------- Sip and Spark: hero extras ---------- */
+/* ---------- Sip & Spark: hero extras ---------- */
 .ss-facts{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0 0 var(--s5);padding:0}
 .ss-facts li{padding:.4rem .95rem;border-radius:999px;font-size:var(--t-sm);font-weight:700;background:var(--yellow);color:var(--ink)}
 .ss-facts li+li{background:var(--ink);color:var(--cream)}
