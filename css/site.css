@@ -68,10 +68,10 @@ body[data-head=dark] .site-header{--fg:var(--cream);--form:.2s}
 body[data-head=red] .site-header{--fg:var(--cream);--cur:var(--cream)}
 .site-header.scrolled{--fg:var(--cream);--cur:var(--red)}
 .h-bar,.menu-close,.menu{font-family:var(--font);font-weight:500;text-transform:uppercase;letter-spacing:.22em}
-.site-header{--pw:clamp(184px,49vw,250px);--pull:20px}
-.h-bar{--bw:calc(var(--pw) - 2*var(--pull) + 52px);position:fixed;z-index:50;top:0;left:0;right:0;height:var(--hh);color:var(--fg);pointer-events:none;transition:color var(--tint)}
+.site-header{--pw:clamp(188px,57vw,300px);--pull:clamp(20px,7.6vw,40px)}
+.h-bar{--in-x:max(10px,2.6vw);--bw:calc(100vw - 2*var(--in-x));--from:1.056;position:fixed;z-index:50;top:0;left:0;right:0;height:var(--hh);color:var(--fg);pointer-events:none;transition:color var(--tint)}
 .h-bar a,.h-bar button{pointer-events:auto}
-.h-bar::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:var(--bw);margin-left:calc(var(--bw)/-2);background:var(--ink);border:1px solid rgba(244,234,219,.16);border-radius:3px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);opacity:0;transform:scaleX(1.25);transition:transform var(--move),opacity var(--form)}
+.h-bar::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:var(--bw);margin-left:calc(var(--bw)/-2);background:var(--ink);border:1px solid rgba(244,234,219,.16);border-radius:3px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);opacity:0;transform:scaleX(var(--from));transition:transform var(--move),opacity var(--form)}
 .scrolled .h-bar::before{opacity:1;transform:none;pointer-events:auto}
 .h-bar ul{list-style:none;margin:0;padding:0;display:none}
 .h-bar li{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--d)),-50%);transition:transform var(--move)}
@@ -96,7 +96,7 @@ body[data-head=red] .site-header{--fg:var(--cream);--cur:var(--cream)}
 body[data-head=dark] .h-bar :focus-visible,body[data-head=red] .h-bar :focus-visible,.scrolled .h-bar :focus-visible,.menu :focus-visible{outline-color:var(--yellow)}
 @media(min-width:900px){
 body{--hh:clamp(72px,10vh,84px)}
-.h-bar{--v:min(1vw,19px);--bw:calc(76*var(--v));--in:19;--out:39}
+.h-bar{--v:min(1vw,19px);--bw:calc(76*var(--v));--from:1.25;--in:19;--out:39}
 .scrolled .h-bar{--in:14;--out:28.5}
 .h-bar::before{top:calc(50% - 30px);bottom:auto;height:60px}
 .h-bar ul{display:block}
