@@ -42,10 +42,16 @@ body[data-theme=purple]{
   --pg-btn:#E3241F; --pg-btn-text:#F4EADB; --pg-btn-hover:#f03a35;
   --pg-bar:#3A2140; --pg-bar-tone:#442849;       /* scrolled header bar and phone menu: ground and its quiet pattern */
 }
-body[data-theme] .site-header{--cur:var(--pg-accent)}   /* current page underline, at the top and on the bar */
-body[data-theme] .menu{--cur:var(--pg-accent)}
-body[data-theme] .menu li a[aria-current=page]{color:var(--pg-accent)}
-body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-accent)}
+body[data-theme=red]{
+  --pg-ground:#E3241F; --pg-ground-rgb:227,36,31; --pg-tone:#D11F1B;
+  --pg-low:#F4EADB; --pg-text:#F4EADB; --pg-accent:#141012; --pg-focus:#141012;
+  --pg-btn:#F4EADB; --pg-btn-text:#141012; --pg-btn-hover:#fff;
+  --pg-bar:#7D1210; --pg-bar-tone:#8C1916; --pg-bar-cur:#FFC21A;   /* black would vanish on the deep red bar */
+}
+body[data-theme] .site-header{--cur:var(--pg-bar-cur,var(--pg-accent))}   /* current page underline, at the top and on the bar */
+body[data-theme] .menu{--cur:var(--pg-bar-cur,var(--pg-accent))}
+body[data-theme] .menu li a[aria-current=page]{color:var(--pg-bar-cur,var(--pg-accent))}
+body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var(--pg-accent))}
 
 .ss-hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;background:var(--ground);color:var(--text);font-family:Poppins,sans-serif;isolation:isolate}
 .ss-hero *{box-sizing:border-box}

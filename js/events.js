@@ -14,6 +14,26 @@
   }
   function two(n) { return (n < 10 ? "0" : "") + n; }
 
+  /* Countdown to the day of the night (Kampala time). Without JS the plain date stays. */
+  var clock = $("[data-until]");
+  if (clock) {
+    var until = Date.parse(clock.getAttribute("data-until")), plain = clock.innerHTML, nums = null;
+    var tick = function () {
+      var left = until - Date.now();
+      if (left <= 0) { if (nums) { clock.innerHTML = plain; nums = null; } return; }
+      if (!nums) {
+        clock.innerHTML = '<p class="sr">Saturday 13 February 2027</p><ul aria-hidden="true"><li><b></b><span>Days</span></li><li><b></b><span>Hours</span></li><li><b></b><span>Minutes</span></li></ul>';
+        nums = $$("b", clock);
+      }
+      var m = Math.floor(left / 60000);
+      nums[0].textContent = Math.floor(m / 1440);
+      nums[1].textContent = two(Math.floor(m / 60) % 24);
+      nums[2].textContent = two(m % 60);
+    };
+    tick();
+    setInterval(tick, 5000);
+  }
+
   /* 1. Matching numbers: roll once when seen, roll again on every tap. */
   var pair = $("[data-pair]");
   if (pair) {
