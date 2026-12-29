@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events | The Pan African Dating Show</title>
 <meta name="description" content="Real nights out for singles in Kampala. See the next Pan African Dating Show event, Sip &amp; Spark, and watch recaps of past nights.">
-<meta name="theme-color" content="#F4EADB">
+<meta name="theme-color" content="#C2356B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Pan African Dating Show">
 <meta property="og:title" content="Events | The Pan African Dating Show">
@@ -14,15 +14,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" href="../fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=efbc9572">
-<link rel="stylesheet" href="../css/events.css?v=ae65f5a9">
-<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="../css/site.css?v=7b5e266e">
+<link rel="preload" href="../img/hero-lock-bright.webp" as="image" crossorigin>
+<link rel="preload" href="../img/hero-lock-dark.webp" as="image" crossorigin>
+<link rel="preload" href="../data/hero-strokes.json" as="fetch" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="stylesheet" href="../css/hero.css?v=aedf8fdd">
+<link rel="stylesheet" href="../css/watch.css?v=4aab22ef">
+<link rel="stylesheet" href="../css/events.css?v=edb19f5a">
+<script>var h=document.documentElement;h.className="js";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("hero-prep")</script>
 <script src="../js/site.js?v=eb3c7fd8" defer></script>
 <script src="../js/events.js?v=d474e87a" defer></script>
+<script src="../js/hero.js?v=b1d8c4f8" defer onerror="document.documentElement.classList.remove('hero-prep')"></script>
 </head>
-<body data-head="light">
+<body class="sns evl" data-head="dark" data-theme="pink">
 <a class="skip" href="#main">Skip to content</a>
 <!-- header:start -->
 <header class="site-header">
@@ -43,45 +49,57 @@
 
 <main id="main">
 
-<section class="pg-hero" aria-labelledby="ev-h">
-<div class="wrap">
-<p class="eyebrow">Meet in real life</p>
-<h1 id="ev-h">Events</h1>
-<p class="lead">Real nights out for singles in Kampala.</p>
-<div class="pg-band" aria-hidden="true"></div>
-</div>
-</section>
+<section class="ss-hero w-hero sns-hero" id="hero" data-low="cream" aria-labelledby="name">
 
-<section class="section" style="padding-top:var(--s5)" aria-labelledby="next-h">
-<div class="wrap">
-<div class="sec-head"><p class="eyebrow">Next event</p><h2 id="next-h" class="sr">Next event: Sip &amp; Spark</h2></div>
-<article class="feature">
-<div class="feature-art">
-<div class="feature-photo"><img src="../img/event-valentines-2026-22-640.webp" srcset="../img/event-valentines-2026-22-640.webp 640w, ../img/event-valentines-2026-22-1280.webp 1280w" sizes="(min-width: 56rem) 380px, 70vw" width="640" height="427" loading="lazy" decoding="async" alt="A guest cheering with a drink in hand at the Valentine's singles night in 2026"></div>
-<p class="date-disc" aria-hidden="true"><span>Sat</span><b>13</b><span>Feb</span></p>
-</div>
-<div class="feature-body">
-<p class="feature-kicker">Valentine's singles speed dating</p>
-<h3>Sip &amp; Spark</h3>
-<p class="feature-when"><strong>Saturday 13 February 2027.</strong> SABA Restaurant and Terrace, Onomo Hotel, Kampala.</p>
-<p class="feature-free">Free entry, ticket needed</p>
-<div class="feature-cta">
-<a class="btn btn-yellow" href="sip-and-spark/#tickets">Book your free ticket</a>
-<a class="link-arrow" href="sip-and-spark/">See the night</a>
-</div>
-</div>
+  <!-- the pattern of the home hero: the quiet piece above, the cream piece rising from the foot -->
+  <div class="lay ground"></div>
+  <div class="lay lay-top" data-depth="-9"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+  <div class="lay lay-low" data-depth="-24"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+
+  <div class="w-col">
+<p class="tag" id="tag"><i></i><span>Meet in real life</span><i></i></p>
+<h1 class="name" id="name"><span class="w">Real nights</span><i class="br"></i> <em class="w amp">out.</em></h1>
+<p class="w-line">For singles in Kampala.</p>
+<div class="w-vid ev-next" data-depth="9"><div class="px"><div class="an">
+<article class="ev-ticket" aria-labelledby="next-h">
+<div class="ev-photo"><img src="../img/event-valentines-2026-22-640.webp" srcset="../img/event-valentines-2026-22-640.webp 640w, ../img/event-valentines-2026-22-1280.webp 1280w" sizes="(min-width: 56rem) 460px, 92vw" width="640" height="427" fetchpriority="high" decoding="async" alt="A guest cheering with a drink in hand at the Valentine's singles night in 2026"></div>
+<p class="ev-kick">Next event: Valentine's singles speed dating</p>
+<h2 id="next-h">Sip <em>&amp;</em> Spark</h2>
+<ul class="ev-facts"><li>Sat 13 Feb 2027</li><li>Onomo Hotel, Kampala</li><li>Free entry</li></ul>
+<a class="cta" href="sip-and-spark/#tickets">Book your free ticket<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+<p class="ev-more"><a href="sip-and-spark/">See the night</a> at SABA Restaurant and Terrace. Ticket needed.</p>
 </article>
-</div>
+</div></div></div>
+  </div>
 </section>
 
-<section class="section" style="padding-top:var(--s5)" aria-labelledby="past-h">
+<section class="w-sec sns-cream ev-past" aria-labelledby="past-h">
 <div class="wrap">
-<div class="sec-head"><p class="eyebrow">Past nights</p><h2 id="past-h">Where we have been</h2><p class="lead">The Pan African Dating Show has been running live events for about 4 years.</p></div>
-<ul class="past">
+<div class="w-head" data-reveal>
+<p class="w-label"><i></i><span>Past nights</span><i></i></p>
+<div class="w-mask"><h2 id="past-h">Where we have <em>been</em></h2></div>
+<i class="w-rule" aria-hidden="true"></i>
+</div>
+<p class="sns-lead">The Pan African Dating Show has been running live events for about 4 years.</p>
+<ul class="past ev-nights" data-reveal>
 <li><div class="past-media"><img src="../img/event-valentines-2026-04-640.webp" srcset="../img/event-valentines-2026-04-640.webp 640w, ../img/event-valentines-2026-04-1280.webp 1280w" sizes="(min-width: 40rem) 45vw, 92vw" width="640" height="800" loading="lazy" decoding="async" alt="A guest in a cream coat and white boots posing in front of the Valentine's singles event backdrop" style="object-position:50% 22%"></div>
 <p class="when">2026</p><h3>Valentine's 2026</h3><p class="past-note">At the Eclipse Bar, Kampala.</p></li>
 <li><div class="past-media"><img src="../img/event-mens-day-03-640.webp" srcset="../img/event-mens-day-03-640.webp 640w, ../img/event-mens-day-03-1280.webp 1280w" sizes="(min-width: 40rem) 45vw, 92vw" width="640" height="640" loading="lazy" decoding="async" alt="Two guests laughing together at the International Men's Day event" style="object-position:50% 30%"></div>
 <p class="when">2026</p><h3>International Men's Day</h3><p class="past-note">A night out for singles in Kampala.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="w-sec sns-red w-pat ev-recaps" aria-labelledby="recap-h" data-near>
+<i class="w-quiet" aria-hidden="true"></i>
+<div class="w-creep" data-reveal aria-hidden="true"><i></i></div>
+<div class="wrap">
+<div class="w-head" data-reveal>
+<p class="w-label"><i></i><span>Recaps</span><i></i></p>
+<div class="w-mask"><h2 id="recap-h">Watch it <em>back</em></h2></div>
+<i class="w-rule" aria-hidden="true"></i>
+</div>
+<ul class="past ev-films" data-reveal>
 <li><div class="past-media"><div class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=v_N-KTCRENU" data-id="v_N-KTCRENU" target="_blank" rel="noopener" aria-label="Play: The PDS Ice Cream Social recap"><img src="https://i.ytimg.com/vi_webp/v_N-KTCRENU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a></div></div>
 <p class="when">October 2026</p><h3>The PDS Ice Cream Social</h3><p class="past-note">Tap to watch the recap.</p></li>
 <li><div class="past-media"><div class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=36euEIxNkYM" data-id="36euEIxNkYM" target="_blank" rel="noopener" aria-label="Play: Pop the Balloon or Find Love recap"><img src="https://i.ytimg.com/vi_webp/36euEIxNkYM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a></div></div>
@@ -90,16 +108,14 @@
 </div>
 </section>
 
-<section class="section" data-takeover="yellow" aria-labelledby="never-h">
-<div class="wrap never-in">
-<div>
-<p class="eyebrow">Never miss a night</p>
-<h2 id="never-h">Be first to know.</h2>
-<p class="lead">New event dates go to our newsletter and our Instagram first.</p>
-</div>
-<div class="never-cta">
-<a class="btn btn-ink" href="#nl-email">Join the newsletter</a>
-<a class="btn btn-line" href="https://www.instagram.com/thepanafricandatingshow" target="_blank" rel="noopener">Follow on Instagram</a>
+<section class="w-sec sns-cream ev-never" aria-labelledby="never-h">
+<div class="wrap" data-reveal>
+<p class="w-label"><i></i><span>Never miss a night</span><i></i></p>
+<h2 id="never-h" class="sns-h">Be first to <em>know.</em></h2>
+<p class="sns-lead">New event dates go to our newsletter and our Instagram first.</p>
+<div class="act">
+<a class="w-btn" href="#nl-email">Join the newsletter<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+<a class="w-btn w-btn-line" href="https://www.instagram.com/thepanafricandatingshow" target="_blank" rel="noopener">Follow on Instagram</a>
 </div>
 </div>
 </section>

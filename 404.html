@@ -18,12 +18,14 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=efbc9572">
-<link rel="stylesheet" href="css/pages.css?v=8ce11e31">
+<link rel="stylesheet" href="css/site.css?v=7b5e266e">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/watch.css?v=4aab22ef">
+<link rel="stylesheet" href="css/pages.css?v=1c8383fe">
 <script>document.documentElement.className="js"</script>
 <script src="js/site.js?v=eb3c7fd8" defer></script>
 </head>
-<body data-head="light">
+<body class="lg lost" data-head="light" data-theme="cream">
 <a class="skip" href="#main">Skip to content</a>
 <!-- header:start -->
 <header class="site-header">
@@ -44,24 +46,22 @@
 
 <main id="main">
 
-<section class="notfound" aria-labelledby="nf-h">
-<div class="wrap">
-<h1 id="nf-h">Page not found</h1>
-<p class="lead">This page has wandered off, but the night is still on. Pick a door and keep going.</p>
-<a class="btn btn-red" href="./">Back to home</a>
+<section class="lg-head" aria-labelledby="nf-h">
+<div class="wrap" data-reveal>
+<h1 id="nf-h" class="h-big">Page not <em>found</em></h1>
+<p class="lg-lead">This page has wandered off, but the night is still on. Pick a door and keep going.</p>
+<a class="w-btn" href="./">Back to home</a>
 </div>
 </section>
 
-<section class="section" data-takeover="black" aria-labelledby="nf-doors-h">
+<section class="w-sec lg-dark lg-rag" data-near aria-labelledby="nf-doors-h">
+<i class="rag" aria-hidden="true"></i>
 <div class="wrap">
-<div class="doors-head">
-<p class="eyebrow">Where to start</p>
-<h2 id="nf-doors-h">Pick a door.</h2>
-</div>
-<ul class="doors">
-<li><a class="door door-red" href="watch/"><span class="door-art" style="--bp:20% 10%" aria-hidden="true"></span><span class="door-body"><span><h3>Watch</h3><p>Episodes and clips, played right here</p></span><span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
-<li><a class="door door-yellow" href="events/"><span class="door-art" style="--bp:70% 45%" aria-hidden="true"></span><span class="door-body"><span><h3>Events</h3><p>Meet people in real life</p></span><span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
-<li><a class="door door-purple" href="get-cast/"><span class="door-art" style="--bp:10% 85%" aria-hidden="true"></span><span class="door-body"><span><h3>Get Cast</h3><p>Be on the next show</p></span><span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a></li>
+<h2 id="nf-doors-h" class="w-label"><i></i><span>Where to start</span><i></i></h2>
+<ul class="h-paths" data-reveal>
+<li class="p-watch"><a href="watch/"><span class="h-word">Watch</span><span class="h-desc">Episodes and clips, played right here</span></a></li>
+<li class="p-events"><a href="events/"><span class="h-word">Events</span><span class="h-desc">Meet people in real life</span></a></li>
+<li class="p-cast"><a href="get-cast/"><span class="h-word">Get Cast</span><span class="h-desc">Be on the next show</span></a></li>
 </ul>
 </div>
 </section>
