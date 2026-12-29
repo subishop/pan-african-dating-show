@@ -42,7 +42,7 @@
     else if (opener) opener.focus({ preventScroll: true });
   }
   if (menuEl && shut) {
-    behind = $$("main,.site-footer,.skip,.preview-bar,.h-top,.h-float,.tbar");
+    behind = $$("main,.site-footer,.skip,.h-bar,.tbar");
     openers.forEach(function (b) { b.addEventListener("click", function () { opener = b; menu(true); }); });
     shut.addEventListener("click", function () { menu(false); });
     menuEl.addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
