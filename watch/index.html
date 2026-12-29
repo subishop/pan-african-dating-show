@@ -22,10 +22,11 @@
 <link rel="preload" href="../img/hero-lock-dark.webp" as="image" crossorigin>
 <link rel="preload" href="../data/hero-strokes.json" as="fetch" crossorigin media="(prefers-reduced-motion: no-preference)">
 <link rel="stylesheet" href="../css/hero.css?v=aedf8fdd">
-<link rel="stylesheet" href="../css/watch.css?v=4aab22ef">
+<link rel="stylesheet" href="../css/watch.css?v=6a37210f">
 <script>var h=document.documentElement;h.className="js";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("hero-prep")</script>
-<script src="../js/site.js?v=eb3c7fd8" defer></script>
+<script src="../js/site.js?v=06325327" defer></script>
 <script src="../js/hero.js?v=b1d8c4f8" defer onerror="document.documentElement.classList.remove('hero-prep')"></script>
+<script src="../js/watch.js?v=63241a49" defer></script>
 </head>
 <body class="watch" data-head="dark" data-theme="purple">
 <a class="skip" href="#main">Skip to content</a>
@@ -67,7 +68,9 @@
   </div>
 </section>
 
-<section class="w-sec w-full" aria-labelledby="full-h">
+<!-- --sp on this section and the hero: 0 as it shows at the foot of the screen, 1 when it has covered the hero -->
+<section class="w-sec w-full" aria-labelledby="full-h" data-scroll="1 0" data-scroll-also=".w-hero">
+<div class="w-edge" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap">
 <div class="w-head" data-reveal>
 <div class="w-mask"><h2 id="full-h">Full <em>episodes</em></h2></div>
@@ -88,13 +91,21 @@
 <div class="w-pat" data-near>
 <i class="w-quiet" aria-hidden="true"></i>
 <section class="w-sec w-shorts" aria-labelledby="shorts-h">
+<!-- the heading holds while the purple arrives (wide screens); .w-pin and .w-cover do nothing without js/site.js -->
+<div class="w-pin" data-scroll="0.8 -0.4" data-scroll-also=".w-quiet">
+<div class="w-cover" aria-hidden="true"></div>
+<div class="w-stage">
 <!-- the cream piece creeping in from the top -->
 <div class="w-creep" data-reveal aria-hidden="true"><i></i></div>
 <div class="wrap">
 <div class="w-head" data-reveal>
-<div class="w-mask"><h2 id="shorts-h">The <em>Shorts</em></h2></div>
+<div class="w-mask"><h2 id="shorts-h"><span>The</span> <em>Shorts</em></h2></div>
 <i class="w-rule" aria-hidden="true"></i>
 </div>
+</div>
+</div>
+</div>
+<div class="wrap w-deck" data-scroll="1 0.35" data-scroll-wide>
 <!-- shorts:start -->
 <ul class="clips w-grid w-grid-short">
 <li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/QGjc0vPnzTU" data-id="QGjc0vPnzTU" target="_blank" rel="noopener" aria-label="Play: 1 Man Speed Dates 30 Women- Part One"><img src="https://i.ytimg.com/vi_webp/QGjc0vPnzTU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">1 Man Speed Dates 30 Women- Part One</h3></li>
@@ -114,10 +125,10 @@
 </div>
 </section>
 
-<section class="w-sec w-sub" aria-labelledby="sub-h">
+<section class="w-sec w-sub" aria-labelledby="sub-h" data-scroll="1 0.4">
 <div class="wrap w-sub-in" data-reveal>
 <p class="w-label"><i></i><span>On YouTube</span><i></i></p>
-<h2 id="sub-h">Never miss <em>one</em></h2>
+<h2 id="sub-h"><span>Never</span> <span>miss</span> <em>one</em></h2>
 <p class="w-sub-line">Every new episode and Short, as it lands.</p>
 <a class="w-btn" href="https://www.youtube.com/@thepanafricandatingshow?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
 <ul class="w-follow">

@@ -141,6 +141,83 @@ body.watch main>.w-hero{border-top:0}
 .w-sub-in.rv-in .w-follow li:nth-child(2){transition-delay:1s}
 .w-sub-in.rv-in .w-follow li:nth-child(3){transition-delay:1.1s}
 
+/* ===== Watch: the three section changes follow the scroll =====
+   js/site.js sets --sp (0 to 1) and adds html.sp. Without that class (no JS, reduced motion, weak device) the only
+   rules that apply are the two that hide the extra pieces, so the page is laid out as if none of this existed. */
+.w-edge,.w-cover{display:none}
+
+/* the moving pieces get their own layers, so a slow phone slides them instead of repainting the pattern each frame */
+.sp body.watch :is(.w-col,.w-hero .lay,.w-edge i,.w-cover){will-change:transform,opacity}
+@media(min-width:900px){.sp body.watch :is(.w-quiet,.w-grid-short>.clip){will-change:transform}}
+
+/* 1. hero into Full episodes: the hero stays put and the cream section rises over it, on an edge of whole markings */
+.sp body.watch .w-hero{position:sticky;top:0;top:min(0px,100svh - var(--hero-h,100svh));z-index:0}
+.sp body.watch .w-hero::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#3A2140;opacity:calc(var(--sp,0)*.7)}
+.sp body.watch .w-col{transform:translateY(calc(var(--sp,0)*-22svh));opacity:calc(1 - var(--sp,0)*2.4)}   /* slower than the cream, and fading so it never shows busy through the edge */
+.sp body.watch .w-hero .lay-top{transform:translateY(calc(var(--sp,0)*-6svh))}
+.sp body.watch .w-hero .lay-low{transform:translateY(calc(var(--sp,0)*-13svh))}
+.sp body.watch .w-full{z-index:1;overflow:visible;overflow-x:clip}
+.sp body.watch .w-full>.wrap{position:relative;z-index:1}
+.sp body.watch .w-edge{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--ew)*.24);pointer-events:none;
+  --ew:clamp(560px,62.5vw,900px);--in:clamp(0,var(--sp,0)*5,1)}
+/* two copies at two speeds, sliding opposite ways: a faint one behind, the solid one in front */
+.sp body.watch .w-edge i{position:absolute;inset:0;background:var(--cream);
+  -webkit-mask:url(../img/hero-lock-edge.webp) repeat-x 50% 100%/var(--ew) auto;mask:url(../img/hero-lock-edge.webp) repeat-x 50% 100%/var(--ew) auto}
+.sp body.watch .w-edge i:first-child{left:-200px;right:-200px;opacity:.3;
+  -webkit-mask-position:calc(50% + var(--ew)*.37) 100%;mask-position:calc(50% + var(--ew)*.37) 100%;
+  transform:translate(calc((var(--sp,0) - .5)*160px),calc((1 - var(--in))*100% - var(--sp,0)*70px))}
+.sp body.watch .w-edge i:last-child{left:-80px;right:-80px;transform:translate(calc((.5 - var(--sp,0))*70px),calc((1 - var(--in))*100%))}
+/* the faint copy stands on cream when lifted, so nothing shows under it */
+.sp body.watch .w-edge i:first-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:72px;background:inherit}
+
+/* 3. into Never miss one: the lettering comes in from the two sides and from below, each at its own speed */
+.sp body.watch .w-sub{--in:clamp(0,var(--sp,0)*1.25,1);--out:calc(1 - var(--in))}
+.sp body.watch .w-sub h2 span,.sp body.watch .w-sub h2 em{display:inline-block}
+.sp body.watch .w-sub h2{opacity:1;transform:none;transition:none}
+.sp body.watch .w-sub h2 span:first-child{transform:translateX(calc(var(--out)*-60vw))}
+.sp body.watch .w-sub h2 span:nth-child(2){transform:translateX(calc(var(--out)*var(--out)*75vw))}
+.sp body.watch .w-sub h2 em{transform:translateX(calc(var(--out)*85vw))}          /* always right of "miss", so they never cross */
+.sp body.watch .w-sub .w-label i{transform:scaleX(var(--in));transition:none}
+
+/* 2. Full episodes into the Shorts, wide screens: the heading holds while a flat purple sweeps across the cream,
+   the quiet pattern comes up through it, the cream markings draw themselves (js/watch.js) and the cards travel in.
+   Phones: the markings slide down and the two words meet, no holding. */
+.sp body.watch .w-pin{--draw:clamp(0,var(--sp,0)*2.1,1);--word:clamp(0,var(--sp,0)*3.2,1)}
+/* while the markings are away, a flat strip (soft at its foot) hides the quiet ones the cream edge would cut */
+.sp body.watch .w-cover{display:block;position:absolute;left:0;right:0;top:0;height:calc(var(--pw)*.2321 + 4rem);pointer-events:none;
+  background:linear-gradient(var(--pg-ground) 75%,transparent);opacity:calc(1 - var(--draw))}
+.sp body.watch .w-creep i{transform:translateY(calc((var(--draw) - 1)*100%)) scaleY(-1);transition:none}
+.sp body.watch .w-shorts .w-head h2{transform:none;clip-path:none;transition:none}
+.sp body.watch .w-shorts .w-head h2 span,.sp body.watch .w-shorts .w-head h2 em{display:inline-block;opacity:var(--word)}
+.sp body.watch .w-shorts .w-head h2 span{transform:translateX(calc((1 - var(--word))*-35vw))}
+.sp body.watch .w-shorts .w-head h2 em{transform:translateX(calc((1 - var(--word))*55vw))}
+.sp body.watch .w-shorts .w-head .w-rule{transform:scaleX(var(--word));transition:none}
+@media(min-width:900px){
+  .sp body.watch .w-shorts{padding-top:0;--pin:40svh}
+  .sp body.watch .w-pin{position:relative;
+    --wipe:clamp(0,var(--sp,0)*3.6,1);--draw:clamp(0,(var(--sp,0) - .26)*2.6,1);--word:clamp(0,(var(--sp,0) - .3)*3.4,1);
+    --clear:clamp(0,(var(--sp,0) - .64)*6,1)}                                /* the quiet pattern waits for the cream */
+  .sp body.watch .w-pin::after{content:"";display:block;height:var(--pin)}      /* the distance the heading holds for */
+  .sp body.watch .w-stage{display:flow-root;position:sticky;top:0;z-index:2;padding-top:calc(var(--pw)*.2321 + .75rem)}
+  .sp body.watch .w-stage>.wrap{position:relative;z-index:2}
+  .sp body.watch .w-cover{bottom:-60svh;height:auto;z-index:1;
+    background:var(--cream);opacity:calc(1 - var(--clear))}
+  .sp body.watch .w-cover::after{content:"";position:absolute;inset:0;background:var(--pg-ground);
+    clip-path:polygon(0 0,calc(var(--wipe)*130%) 0,calc(var(--wipe)*130% - 30%) 100%,0 100%)}
+  /* canvas drawing takes over from the sliding version */
+  .sp body.watch .w-creep i{transform:scaleY(-1)}
+  .sp body.watch .w-creep i:not(.inked){opacity:calc(var(--draw)*.92)}
+  .sp body.watch .w-creep i.inked{background:none}
+  .sp body.watch .w-creep canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+  /* the whole quiet field travels with the held heading, so cream stays on its quiet twin */
+  .sp body.watch .w-quiet{bottom:40svh;transform:translateY(calc(clamp(0,(var(--sp,0) - .6667)*3,1)*40svh)) scaleY(-1)}
+  /* cards: neighbours rise at different speeds, level when they are in view */
+  .sp body.watch .w-deck{position:relative;--far:calc(1 - var(--sp,0))}
+  .sp body.watch .w-grid-short>.clip{opacity:1;transition:none;transform:translateY(calc(var(--far)*4rem))}
+  .sp body.watch .w-grid-short>.clip:nth-child(even){transform:translateY(calc(var(--far)*11rem))}
+  .sp body.watch .w-grid-short>.clip:nth-child(3n){transform:translateY(calc(var(--far)*17rem))}
+}
+
 /* ---------- Get Cast ---------- */
 .hero-photo img.pos-right{object-position:72% 50%}
 .cast-grid{display:grid;gap:var(--s6);align-items:start}

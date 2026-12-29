@@ -29,6 +29,43 @@
   scrolled();
   w.addEventListener("scroll", scrolled, { passive: true });
 
+  /* Scroll progress, for transitions that follow the scroll. Any element with data-scroll="a b" gets --sp from
+     0 to 1: 0 when its top edge is a screens down the window, 1 when it is at b (b may be negative). The same
+     number goes to every element matching data-scroll-also, and an "sp" event fires for scripts that draw.
+     data-scroll-wide: only followed at 900px and up (elsewhere it stays at 1, finished, and costs nothing).
+     Only when motion is welcome and the device can take it (the same weak device test as js/hero.js): then
+     <html> gets .sp and the CSS may move things. Without it, pages are laid out as if this did not exist. */
+  var weak = (navigator.deviceMemory || 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2;
+  var tracked = $$("[data-scroll]");
+  if (tracked.length && !rm && !weak && w.CSS && CSS.supports("overflow", "clip")) {
+    d.documentElement.classList.add("sp");
+    tracked = tracked.map(function (el) {
+      var r = el.getAttribute("data-scroll").split(" "), also = el.getAttribute("data-scroll-also");
+      return { el: el, a: +r[0], b: +r[1], wide: el.hasAttribute("data-scroll-wide"), to: [el].concat(also ? $$(also) : []), p: null };
+    });
+    var queued = false;
+    var measure = function () {
+      queued = false;
+      var vh = w.innerHeight;
+      /* read every position first, then write */
+      var next = tracked.map(function (t) {
+        if (t.wide && w.innerWidth < 900) return 1;
+        return Math.round(Math.max(0, Math.min(1, (t.a * vh - t.el.getBoundingClientRect().top) / ((t.a - t.b) * vh))) * 1000) / 1000;
+      });
+      tracked.forEach(function (t, i) {
+        if (next[i] === t.p) return;
+        t.p = next[i];
+        t.to.forEach(function (el) { el.style.setProperty("--sp", t.p); });
+        t.el.dispatchEvent(new CustomEvent("sp", { detail: t.p }));
+      });
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(measure); } };
+    w.addEventListener("scroll", queue, { passive: true });
+    w.addEventListener("resize", queue);
+    w.addEventListener("load", queue);
+    queue();
+  }
+
   /* iOS only shows :active (the colour on a tapped path) when something listens for touches. */
   d.addEventListener("touchstart", function () {}, { passive: true });
 
