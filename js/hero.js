@@ -1,4 +1,4 @@
-/* Sip & Spark home hero: load sequence + parallax. No libraries.
+/* Sip & Spark home hero (and the Watch hero, which shares the drawing and parallax): load sequence + parallax. No libraries.
    The sequence opens with the pattern drawing itself: pen strokes (data/hero-strokes.json, built by
    tools/make-hero-strokes.py) are painted on a canvas that wears the same CSS mask as the finished layer.
    The layout itself is pure CSS (see css/hero.css, FIGURE CONFIG at the top: image paths, sizes and glass tips).
@@ -252,7 +252,7 @@
     var drawing = !!(strokes && !weak && startInk());
     var T = drawing ? CFG.contact : CFG.quickContact, hr = hero.getBoundingClientRect();
     var man = $('.fig.man'), wom = $('.fig.woman');
-    var mr = man.getBoundingClientRect(), wr = wom.getBoundingClientRect();
+    var mr = man && man.getBoundingClientRect(), wr = wom && wom.getBoundingClientRect();
     var fill = { fill: 'both' };
     function opt(delay, dur, easing) { return { delay: delay, duration: dur, easing: easing || EASE_OUT, fill: 'both' }; }
 
@@ -268,6 +268,16 @@
     $$('#name .w').forEach(function (w, k) {
       A(w, [{ opacity: 0, transform: 'translate3d(0,34px,0)' }, { opacity: 1, transform: 'none' }], opt(350 + k * 90, 750));
     });
+
+    /* a hero without the couple (Watch): the line, the video and the button rise in instead */
+    if (!$('.fig.man')) {
+      var rise = [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }];
+      A($('.w-line'), rise, opt(520, 600));
+      A($('.w-vid .an'), [{ opacity: 0, transform: 'translate3d(0,26px,0) scale(.94)' }, { opacity: 1, transform: 'none' }], opt(300, 900));
+      A($('.cta-wrap'), rise, opt(850, 550));
+      settle();
+      return;
+    }
 
     /* 3 the people slide in and clink. Contact is the instant translateX is 0 (keyframe offset CFG.contactAt). */
     var startM = -(mr.right - hr.left) - 24;       // man fully off the left edge
@@ -304,7 +314,10 @@
     A($$('.fact')[0], up, opt(T + 380, 550));
     A($$('.fact')[1], up, opt(T + 440, 550));
     A($('.floor'), [{ opacity: 0 }, { opacity: 1 }], opt(T + 250, 700));
+    settle();
+  }
 
+  function settle() {
     /* animations now hold the hidden start frames; drop the pre-JS hiding rule */
     root.classList.remove('hero-prep');
 
@@ -322,6 +335,7 @@
     return { px: $('.px', el), d: parseFloat(el.getAttribute('data-depth')) || 0 };
   }).filter(function (l) { return l.px; });
   var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, idleT = 0, last = 0;
+  var solo = !$('.fig.man');          // Watch: depth follows the scroll everywhere, the pointer only moves it sideways
   var fine = matchMedia('(hover:hover) and (pointer:fine)');
 
   function frame(t) {
@@ -346,15 +360,16 @@
     var r = hero.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     tx = ((e.clientX - r.left) / r.width - .5) * 2;
-    ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    if (!solo) ty = ((e.clientY - r.top) / r.height - .5) * 2;
     kick();
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { if (fine.matches) { tx = 0; ty = 0; kick(); } });
+  hero.addEventListener('pointerleave', function () { if (fine.matches) { tx = 0; if (!solo) ty = 0; kick(); } });
   window.addEventListener('scroll', function () {
-    if (fine.matches) return;
+    if (fine.matches && !solo) return;
     var r = hero.getBoundingClientRect();
     var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)));
-    tx = 0; ty = p;                         // layers drift as the hero leaves the screen
+    if (!fine.matches) tx = 0;
+    ty = p;                                 // layers drift as the hero leaves the screen
     kick();
   }, { passive: true });
 

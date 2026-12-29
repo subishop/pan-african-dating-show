@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watch | The Pan African Dating Show</title>
 <meta name="description" content="Watch every Pan African Dating Show episode and clip right here: 30 Women vs 1 Man, Pop the Balloon, event recaps and hot takes.">
-<meta name="theme-color" content="#F4EADB">
+<meta name="theme-color" content="#141012">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Pan African Dating Show">
 <meta property="og:title" content="Watch | The Pan African Dating Show">
@@ -15,14 +15,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" href="../fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=6f4cc7ef">
-<link rel="stylesheet" href="../css/watch.css?v=c15a26ab">
-<script>document.documentElement.className="js"</script>
-<script src="../js/site.js?v=4bfe5001" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=50b13d0b">
+<link rel="preload" href="../img/hero-lock-bright.webp" as="image" crossorigin>
+<link rel="preload" href="../img/hero-lock-dark.webp" as="image" crossorigin>
+<link rel="preload" href="../data/hero-strokes.json" as="fetch" crossorigin media="(prefers-reduced-motion: no-preference)">
+<link rel="stylesheet" href="../css/hero.css?v=8411ec35">
+<link rel="stylesheet" href="../css/watch.css?v=e8a71827">
+<script>var h=document.documentElement;h.className="js";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("hero-prep")</script>
+<script src="../js/site.js?v=433dafff" defer></script>
+<script src="../js/hero.js?v=b1d8c4f8" defer onerror="document.documentElement.classList.remove('hero-prep')"></script>
 </head>
-<body data-head="light">
+<body class="watch" data-head="dark">
 <a class="skip" href="#main">Skip to content</a>
 <!-- header:start (copy from here to header:end onto every page; on pages in a folder, add ../ to every href and src) -->
 <header class="site-header">
@@ -43,79 +48,93 @@
 
 <main id="main">
 
-<section class="page-hero" aria-labelledby="hero-h">
-<div class="wrap">
-<div>
-<h1 id="hero-h">Watch</h1>
-<p class="lead">Every episode and clip, played right here.</p>
-</div>
-<div class="pat-panel" aria-hidden="true"><span class="play-icon"></span></div>
-</div>
+<section class="ss-hero w-hero" id="hero" data-low="cream" aria-labelledby="name">
+
+  <!-- the same pattern as the home hero: the quiet piece above, the cream piece below, framing the video -->
+  <div class="lay ground"></div>
+  <div class="lay lay-top" data-depth="-18"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+  <div class="lay lay-low" data-depth="-20"><div class="px"><div class="an"><div class="pat"></div></div></div></div>
+  <div class="floor"></div>
+
+  <div class="w-col">
+<!-- hero:start -->
+<p class="tag" id="tag"><i></i><span>Latest episode</span><i></i></p>
+<h1 class="name" id="name"><span class="w">1 Man</span> <em class="w amp">vs</em><i class="br"></i> <span class="w">30 Women</span></h1>
+<p class="w-line">One man, thirty women, in Uganda.</p>
+<div class="w-vid" data-depth="9"><div class="px"><div class="an"><div class="clip clip-long w-frame"><a class="clip-play" href="https://www.youtube.com/watch?v=C3bZd1JNtnY" data-id="C3bZd1JNtnY" target="_blank" rel="noopener" aria-label="Play: 30 Women Vs. 1 Man| UGANDA"><img src="https://i.ytimg.com/vi_webp/C3bZd1JNtnY/maxresdefault.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"><span class="play-icon" aria-hidden="true"></span></a></div></div></div></div>
+<!-- hero:end -->
+    <div class="cta-wrap"><a class="cta" href="https://www.youtube.com/@thepanafricandatingshow?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube<svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a></div>
+  </div>
 </section>
 
-<section class="section" data-takeover="black" aria-labelledby="feat-h">
+<section class="w-sec w-full" aria-labelledby="full-h">
 <div class="wrap">
-<p class="eyebrow">Newest episode</p>
-<h2 id="feat-h">Start here.</h2>
-<!-- feature:start -->
-<div class="feature"><ul class="clips">
-<li class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=C3bZd1JNtnY" data-id="C3bZd1JNtnY" target="_blank" rel="noopener" aria-label="Play: 30 Women Vs. 1 Man| UGANDA"><img src="https://i.ytimg.com/vi_webp/C3bZd1JNtnY/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">30 Women Vs. 1 Man| UGANDA</h3></li>
-</ul></div>
-<!-- feature:end -->
-<p class="feature-foot"><a class="link-arrow" href="https://www.youtube.com/@thepanafricandatingshow" target="_blank" rel="noopener">See the whole channel on YouTube</a></p>
+<div class="w-head" data-reveal>
+<div class="w-mask"><h2 id="full-h">Full <em>episodes</em></h2></div>
+<i class="w-rule" aria-hidden="true"></i>
 </div>
-</section>
-
-<section class="section" aria-labelledby="series-h">
-<div class="wrap">
-<p class="eyebrow">Browse</p>
-<h2 id="series-h">Pick a series.</h2>
-<!-- series:start -->
-<div class="series"><div class="clips-head"><h3 class="series-name">30 Women vs 1 Man and speed dates <span class="series-count">2</span></h3></div><div class="clips-row" id="row-speed-dates" tabindex="0" role="region" aria-label="30 Women vs 1 Man and speed dates, scroll sideways"><ul class="clips">
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/QGjc0vPnzTU" data-id="QGjc0vPnzTU" target="_blank" rel="noopener" aria-label="Play: 1 Man Speed Dates 30 Women- Part One"><img src="https://i.ytimg.com/vi_webp/QGjc0vPnzTU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">1 Man Speed Dates 30 Women- Part One</h3></li>
+<!-- longs:start -->
+<ul class="clips w-grid w-grid-long">
 <li class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=C3bZd1JNtnY" data-id="C3bZd1JNtnY" target="_blank" rel="noopener" aria-label="Play: 30 Women Vs. 1 Man| UGANDA"><img src="https://i.ytimg.com/vi_webp/C3bZd1JNtnY/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">30 Women Vs. 1 Man| UGANDA</h3></li>
-</ul></div></div>
-<div class="series"><div class="clips-head"><h3 class="series-name">Pop the Balloon <span class="series-count">3</span></h3></div><div class="clips-row" id="row-pop-the-balloon" tabindex="0" role="region" aria-label="Pop the Balloon, scroll sideways"><ul class="clips">
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/Y4kZi6PeTHw" data-id="Y4kZi6PeTHw" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....And THIS HAPPENED"><img src="https://i.ytimg.com/vi_webp/Y4kZi6PeTHw/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">30 Strangers Popped The Balloon....And THIS HAPPENED</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/L9H2xpcOcm0" data-id="L9H2xpcOcm0" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....and THIS HAPPENED!"><img src="https://i.ytimg.com/vi_webp/L9H2xpcOcm0/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">30 Strangers Popped The Balloon....and THIS HAPPENED!</h3></li>
-<li class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=36euEIxNkYM" data-id="36euEIxNkYM" target="_blank" rel="noopener" aria-label="Play: Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5"><img src="https://i.ytimg.com/vi_webp/36euEIxNkYM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5</h3></li>
-</ul></div></div>
-<div class="series"><div class="clips-head"><h3 class="series-name">Event recaps <span class="series-count">1</span></h3></div><div class="clips-row" id="row-event-recaps" tabindex="0" role="region" aria-label="Event recaps, scroll sideways"><ul class="clips">
 <li class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=v_N-KTCRENU" data-id="v_N-KTCRENU" target="_blank" rel="noopener" aria-label="Play: The PDS Ice Cream Social Event Recap"><img src="https://i.ytimg.com/vi_webp/v_N-KTCRENU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">The PDS Ice Cream Social Event Recap</h3></li>
-</ul></div></div>
-<div class="series"><div class="clips-head"><h3 class="series-name">Hot takes <span class="series-count">9</span></h3><div class="row-ctrl"><button class="row-btn" type="button" data-target="row-hot-takes" data-dir="prev" aria-label="Previous in Hot takes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="row-btn" type="button" data-target="row-hot-takes" data-dir="next" aria-label="Next in Hot takes" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="clips-row" id="row-hot-takes" tabindex="0" role="region" aria-label="Hot takes, scroll sideways"><ul class="clips">
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/9ABoPXWt1rA" data-id="9ABoPXWt1rA" target="_blank" rel="noopener" aria-label="Play: Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳"><img src="https://i.ytimg.com/vi_webp/9ABoPXWt1rA/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/O1l7qwcUBBk" data-id="O1l7qwcUBBk" target="_blank" rel="noopener" aria-label="Play: Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳"><img src="https://i.ytimg.com/vi_webp/O1l7qwcUBBk/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/v6dhZ6NeRDM" data-id="v6dhZ6NeRDM" target="_blank" rel="noopener" aria-label="Play: Do Men Have More Freedom in Marriage? 🥲🙃"><img src="https://i.ytimg.com/vi_webp/v6dhZ6NeRDM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Do Men Have More Freedom in Marriage? 🥲🙃</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/0IgwKy4hMP4" data-id="0IgwKy4hMP4" target="_blank" rel="noopener" aria-label="Play: I Will Forgive My Partner If He Cheats! 😏"><img src="https://i.ytimg.com/vi_webp/0IgwKy4hMP4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">I Will Forgive My Partner If He Cheats! 😏</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/7zOE5hx_EC4" data-id="7zOE5hx_EC4" target="_blank" rel="noopener" aria-label="Play: She Refuses To Date A Mommy&#x27;s Boy! 😭😩"><img src="https://i.ytimg.com/vi_webp/7zOE5hx_EC4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Refuses To Date A Mommy&#x27;s Boy! 😭😩</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/AYEcT8tnVmU" data-id="AYEcT8tnVmU" target="_blank" rel="noopener" aria-label="Play: She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon"><img src="https://i.ytimg.com/vi_webp/AYEcT8tnVmU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/noclhYeC31Y" data-id="noclhYeC31Y" target="_blank" rel="noopener" aria-label="Play: She Makes The money But He Wants to Control How Its Spent!! 😳😩"><img src="https://i.ytimg.com/vi_webp/noclhYeC31Y/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Makes The money But He Wants to Control How Its Spent!! 😳😩</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/kGlK7ynqGZQ" data-id="kGlK7ynqGZQ" target="_blank" rel="noopener" aria-label="Play: THIS UGANDAN GIRL DID IT TO HIM!!"><img src="https://i.ytimg.com/vi_webp/kGlK7ynqGZQ/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">THIS UGANDAN GIRL DID IT TO HIM!!</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/5cMC9MGDsRI" data-id="5cMC9MGDsRI" target="_blank" rel="noopener" aria-label="Play: UGANDAN WOMEN WILL SHOCK YOU!"><img src="https://i.ytimg.com/vi_webp/5cMC9MGDsRI/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">UGANDAN WOMEN WILL SHOCK YOU!</h3></li>
-</ul></div></div>
-<!-- series:end -->
+<li class="clip clip-long"><a class="clip-play" href="https://www.youtube.com/watch?v=36euEIxNkYM" data-id="36euEIxNkYM" target="_blank" rel="noopener" aria-label="Play: Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5"><img src="https://i.ytimg.com/vi_webp/36euEIxNkYM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">Pop The Balloon Or Find Love| Uganda Independence Day|  Ep. 5</h3></li>
+</ul>
+<!-- longs:end -->
+<p class="w-foot"><a class="w-more" href="https://www.youtube.com/@thepanafricandatingshow" target="_blank" rel="noopener">See the whole channel on YouTube</a></p>
 </div>
 </section>
 
-<section class="section" data-takeover="yellow" aria-labelledby="shorts-h">
+<section class="w-sec w-shorts" aria-labelledby="shorts-h">
+<!-- whole markings from the pattern; they draw themselves as this section arrives -->
+<div class="w-edgebox" data-reveal>
+<svg class="w-edge" viewBox="0 0 11891 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill-rule="evenodd">
+<g style="--k:13"><path class="f" d="M205 13l-7-1-33 0-19 3-35 10-22 10-30 22-15 17-20 29-10 23-9 30-5 34 0 37 6 43 12 37 14 29 25 38 11 11 9 2 12-4 7-8 1-12-2-5-15-16-20-34-10-23-9-31-4-23 0-41 2-18 8-27 13-28 15-21 11-10 22-15 15-8 22-8 37-6 19-2 11-3 4-4 2-6-1-8-4-7z"/></g>
+<g style="--k:12"><path class="f" d="M748 20l-10-6-7-2-60 0-3 2-45 1-24 5-26 0-11 3-42 2-15 5-14 1-14 7-18 3-28 10-37 19-24 21-17 23-14 34-8 43 2 40 9 45 13 33 21 40 24 30 7 5 12 3 8 0 20-13 5-5 4-8 0-11-25-34-19-42-9-27-7-33 0-23 3-18 13-30 13-19 27-21 26-13 50-16 38-2 12-3 25 0 42-6 89-2 12-6 8-12 0-13z"/></g>
+<g style="--k:11"><path class="f" d="M1233 38l-26-9-56 5-29 16-27 24-9 4-9-24-10-13-20-17-15-7-24-5-61 0-14 2-24 12-11 10-17 23-12 28-2 50 10 38 19 41 24 27 46 36 11 14 12 10 38 45 24 38 35-30 10-12 45-34 95-53 23-21 9-13 19-41 3-47-17-45-24-36z"/></g>
+<g style="--k:10"><path class="f" d="M1627 21l-29-7-72-2-3 2-42 0-3 3-47 2-21 12-5 9 0 35-2 4 0 284 2 7 10 10 10 5 31 2 140-2 22-7 19-19 5-23-2-273-3-3-1-29zM1473 91l83 1 3 4 3 183-3 4 0 18-3 3-81 0-3-3 0-179-2-4 0-23z"/></g>
+<g style="--k:9"><path class="f" d="M2067 29l-24-16-21 10-78 68-62 68-96 126-28 45-3 9 3 18 18 21 17 9 24 0 19-17 132-176 99-114 13-23-4-18z"/></g>
+<g style="--k:8"><path class="f" d="M2385 14l-4-1-13 1-25 9-21 11-37 26-19 19-24 29-15 23-12 26-10 28-6 27-4 28 0 45 6 39 10 32 10 21 9 9 4 1 8-1 12-9 3-4 0-10-12-33-9-42 0-43 2-2 0-8 6-29 9-26 7-18 16-29 22-29 12-12 24-20 15-10 42-21 4-5 0-11-4-6z"/></g>
+<g style="--k:7"><path class="f" d="M2544 77l-13 22-16 44-6 38 0 49 9 44 16 41 26 48 30 23 26-3 34-33 0-20-29-84-3-49 13-35 22-22 16-6 33 3 25 12 32 27 25 37 19 38 12 36 15 24 9 6 27-3 11-7 19-20 0-33-13-51-34-79-29-39-31-32-27-19-26-13-31-9-65 0-28 9-38 23z"/></g>
+<g style="--k:6"><path class="f" d="M3182 15l-66 26-37 27-33 37-20 33-13 39-3 23 3 47 26 56 27 28 27 19 36 17 59 16 25 0 5 3 47-3 16-6 18-18 7-20 0-25-7-19-14-15-23-10-61-6-39-13-26-30 0-31 16-31 30-24 45-13 38-4 26-10 18-24 0-21-10-26-21-18-20-7z"/></g>
+<g style="--k:5"><path class="f" d="M3843 79l-28-26-41-23-34-11-44-7-42 0-52 9-37 14-34 20-46 44-19 24-20 38-14 39-9 57 0 40 2 3 0 26 5 30 11 23 8 6 26 0 18-15 2-7-2-101 11-48 27-50 14-18 36-33 37-20 34-9 56 0 57 13 60 30 6 0 10-7 7-12 0-22z"/></g>
+<g style="--k:4"><path class="f" d="M3963 39l3 33 23 33 21 18 13 2 32 20 53 41 42 48 40 55 27 23 72 75 13 0 63-61 20-11 56-46 54-58 31-37 64-47 12-26-3-30-16-16-27-4-15 1-23 9-44 31-108 118-69 56-43-69-40-53-20-20-34-23-22-20-49-32-77-37-25 0-18 16z"/></g>
+<g style="--k:3"><path class="f" d="M4730 34l-8 17-5 23-2 133 2 3 0 57 1 3 2 73 3 18 9 14 12 6 16 0 8-2 6-6 8-21 0-74-2-3 0-52-1-2 0-54-2-3-2-76 3-2 104-4 3-1 128 0 3 1 24 0 7 2 3 3-4 89-1 2 0 39-2 3-2 108-3 4-7 0-3-2-55 0-3-2-113 2-2-2-2-13 0-57-1-3 0-76 2-2 66-2 3-2 50 0 2 3-3 56-4 5-72-1-6 1-10 7-8 15-1 11 1 7 5 7 9 7 22 8 33 5 51 0 18-5 9-9 5-15 2-29 1-2 2-66-2-2 0-22-8-24-9-7-12-5-24-2-2-1-36 0-2 1-39 0-3 2-50 2-30 6-9 9-5 14 0 70 1 3 0 67 2 2 2 70 7 15 10 6 20 5 226 0 13-5 6-6 5-16 3-109 2-2 0-44 2-3 1-106 2-3 0-21 3-17-1-16-9-12-22-8-39-4-2-1-21 0-2-2-106 0-2 2-24 0-3 1-20 0-21 4-56 3-14 7-15 0z"/></g>
+<g style="--k:2"><path class="f" d="M5404 15l-34-1-3-2-104 0-6 3-9 13-5 21-7 64-2 3-8 121-2 2 0 19-1 3-2 37-2 3 0 20-1 3 0 29-2 3 2 10 3 7 9 9 7 4 11 1 11-1 9-10 5-13 7-161 2-2 0-22 1-3 0-24 2-3 5-81 3-3 79 0 34-5 7-5 5-9 0-16-5-8z"/></g>
+<g style="--k:1"><path class="f" d="M5654 12l-30 8-17 9-23 16-25 26-20 36-5 20-3 51 8 39 14 27 47 62 57 58 36 23 9 0 27-32 4-18-13-21-83-97-16-30-3-14 3-23 14-24 13-12 25-9 10 0 25 9 23 16 32 32 50 65 12 11 16 3 22-17 18-20 0-10-28-58-30-40-36-36-29-22-36-20-33-8z"/></g>
+<g style="--k:0"><path class="f" d="M6197 14l-28-2-43 6-35 13-35 21-22 21-18 25-14 32-8 38 0 50 5 23 14 37 23 35 22 26 28 23 34 17 25 8 35 0 25-8 5-5 2-7 0-21-10-9-5-2-29-1-21-5-16-7-24-14-19-17-16-21-15-32-6-31 0-25 3-16 11-27 21-28 18-15 12-8 29-13 27-6 40-5 8-3 4-4 3-10 0-12-5-9-14-9z"/></g>
+<g style="--k:1"><path class="f" d="M6496 12l-24 4-35 14-25 19-31 36-19 34-12 33-8 37-2 40 6 34 14 37 17 24 24 24 44 27 33 10 40 2 22-4 35-14 34-25 16-16 16-22 17-30 12-39 4-27 0-36-4-26-10-33-21-35-20-23-30-23-30-14-25-6zM6528 87l16 4 17 8 26 24 13 23 4 14 2 42-11 35-8 16-23 29-20 14-18 8-23 3-19-1-33-14-26-25-15-30-2-15 2-29 9-29 10-20 30-37 11-8 22-10z"/></g>
+<g style="--k:2"><path class="f" d="M6992 13l-7-1-33 0-19 3-35 10-22 10-30 22-15 17-20 29-10 23-9 30-5 34 0 37 6 43 12 37 14 29 25 38 11 11 9 2 12-4 7-8 1-12-2-5-15-16-20-34-10-23-9-31-4-23 0-41 2-18 8-27 13-28 15-21 11-10 22-15 15-8 22-8 37-6 19-2 11-3 4-4 2-6-1-8-4-7z"/></g>
+<g style="--k:3"><path class="f" d="M7535 20l-10-6-7-2-60 0-3 2-45 1-24 5-26 0-11 3-42 2-15 5-14 1-14 7-18 3-28 10-37 19-24 21-17 23-14 34-8 43 2 40 9 45 13 33 21 40 24 30 7 5 12 3 8 0 20-13 5-5 4-8 0-11-25-34-19-42-9-27-7-33 0-23 3-18 13-30 13-19 27-21 26-13 50-16 38-2 12-3 25 0 42-6 89-2 12-6 8-12 0-13z"/></g>
+<g style="--k:4"><path class="f" d="M8020 38l-26-9-56 5-29 16-27 24-9 4-9-24-10-13-20-17-15-7-24-5-61 0-14 2-24 12-11 10-17 23-12 28-2 50 10 38 19 41 24 27 46 36 11 14 12 10 38 45 24 38 35-30 10-12 45-34 95-53 23-21 9-13 19-41 3-47-17-45-24-36z"/></g>
+<g style="--k:5"><path class="f" d="M8414 21l-29-7-72-2-3 2-42 0-3 3-47 2-21 12-5 9 0 35-2 4 0 284 2 7 10 10 10 5 31 2 140-2 22-7 19-19 5-23-2-273-3-3-1-29zM8260 91l83 1 3 4 3 183-3 4 0 18-3 3-81 0-3-3 0-179-2-4 0-23z"/></g>
+<g style="--k:6"><path class="f" d="M8854 29l-24-16-21 10-78 68-62 68-96 126-28 45-3 9 3 18 18 21 17 9 24 0 19-17 132-176 99-114 13-23-4-18z"/></g>
+<g style="--k:7"><path class="f" d="M9172 14l-4-1-13 1-25 9-21 11-37 26-20 19-23 29-15 23-12 26-10 28-6 27-4 28 0 45 6 39 10 32 10 21 9 9 4 1 8-1 12-9 3-4 0-10-12-33-9-42 0-43 2-2 0-8 6-29 9-26 7-18 16-29 22-29 12-12 24-20 15-10 42-21 4-5 0-11-4-6z"/></g>
+<g style="--k:8"><path class="f" d="M9331 77l-13 22-16 44-6 38 0 49 9 44 16 41 26 48 30 23 26-3 34-33 0-20-29-84-3-49 13-35 22-22 16-6 33 3 25 12 32 27 25 37 19 38 12 36 15 24 9 6 27-3 11-7 19-20 0-33-13-51-34-79-29-39-31-32-27-19-26-13-31-9-65 0-28 9-38 23z"/></g>
+<g style="--k:9"><path class="f" d="M9969 15l-66 26-37 27-33 37-20 33-13 39-3 23 3 47 26 56 27 28 27 19 36 17 59 16 25 0 5 3 47-3 16-6 18-18 7-20 0-25-7-19-14-15-23-10-61-6-39-13-26-30 0-31 16-31 30-24 45-13 38-4 26-10 18-24 0-21-10-26-21-18-20-7z"/></g>
+<g style="--k:10"><path class="f" d="M10630 79l-28-26-41-23-34-11-44-7-42 0-52 9-37 14-34 20-46 44-19 24-20 38-14 39-9 57 0 40 2 3 0 26 5 30 11 23 8 6 26 0 18-15 2-7-2-101 11-48 27-50 14-18 36-33 37-20 34-9 56 0 57 13 60 30 6 0 10-7 7-12 0-22z"/></g>
+<g style="--k:11"><path class="f" d="M10750 39l3 33 23 33 21 18 13 2 32 20 53 41 42 48 40 55 27 23 72 75 13 0 63-61 20-11 56-46 54-58 31-37 64-47 12-26-3-30-16-16-27-4-15 1-23 9-44 31-108 118-69 56-43-69-40-53-20-20-34-23-22-20-49-32-77-37-25 0-18 16z"/></g>
+<g style="--k:12"><path class="f" d="M11517 34l-8 17-5 23-2 133 2 3 0 57 1 3 2 73 3 18 9 14 12 6 16 0 8-2 6-6 8-21 0-74-2-3 0-52-1-2 0-54-2-3-2-76 3-2 104-4 3-1 128 0 3 1 24 0 7 2 3 3-4 89-1 2 0 39-2 3-2 108-3 4-7 0-3-2-55 0-3-2-113 2-2-2-2-13 0-57-1-3 0-76 2-2 66-2 3-2 50 0 2 3-3 56-4 5-72-1-6 1-10 7-8 15-1 11 1 7 5 7 9 7 22 8 33 5 51 0 18-5 9-9 5-15 2-29 1-2 2-66-2-2 0-22-8-24-9-7-12-5-24-2-2-1-36 0-2 1-39 0-3 2-50 2-30 6-9 9-5 14 0 70 1 3 0 67 2 2 2 70 7 15 10 6 20 5 226 0 13-5 6-6 5-16 3-109 2-2 0-44 2-3 1-106 2-3 0-21 3-17-1-16-9-12-22-8-39-4-2-1-21 0-2-2-106 0-2 2-24 0-3 1-20 0-21 4-56 3-14 7-15 0z"/></g>
+</svg>
+</div>
 <div class="wrap">
-<p class="eyebrow">Quick hits</p>
-<h2 id="shorts-h">Shorts</h2>
+<div class="w-head" data-reveal>
+<div class="w-mask"><h2 id="shorts-h">The <em>Shorts</em></h2></div>
+<i class="w-rule" aria-hidden="true"></i>
+</div>
 <!-- shorts:start -->
-<ul class="clips shorts-wall">
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/QGjc0vPnzTU" data-id="QGjc0vPnzTU" target="_blank" rel="noopener" aria-label="Play: 1 Man Speed Dates 30 Women- Part One"><img src="https://i.ytimg.com/vi_webp/QGjc0vPnzTU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">1 Man Speed Dates 30 Women- Part One</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/9ABoPXWt1rA" data-id="9ABoPXWt1rA" target="_blank" rel="noopener" aria-label="Play: Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳"><img src="https://i.ytimg.com/vi_webp/9ABoPXWt1rA/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/O1l7qwcUBBk" data-id="O1l7qwcUBBk" target="_blank" rel="noopener" aria-label="Play: Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳"><img src="https://i.ytimg.com/vi_webp/O1l7qwcUBBk/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/v6dhZ6NeRDM" data-id="v6dhZ6NeRDM" target="_blank" rel="noopener" aria-label="Play: Do Men Have More Freedom in Marriage? 🥲🙃"><img src="https://i.ytimg.com/vi_webp/v6dhZ6NeRDM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">Do Men Have More Freedom in Marriage? 🥲🙃</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/0IgwKy4hMP4" data-id="0IgwKy4hMP4" target="_blank" rel="noopener" aria-label="Play: I Will Forgive My Partner If He Cheats! 😏"><img src="https://i.ytimg.com/vi_webp/0IgwKy4hMP4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">I Will Forgive My Partner If He Cheats! 😏</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/7zOE5hx_EC4" data-id="7zOE5hx_EC4" target="_blank" rel="noopener" aria-label="Play: She Refuses To Date A Mommy&#x27;s Boy! 😭😩"><img src="https://i.ytimg.com/vi_webp/7zOE5hx_EC4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Refuses To Date A Mommy&#x27;s Boy! 😭😩</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/AYEcT8tnVmU" data-id="AYEcT8tnVmU" target="_blank" rel="noopener" aria-label="Play: She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon"><img src="https://i.ytimg.com/vi_webp/AYEcT8tnVmU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/noclhYeC31Y" data-id="noclhYeC31Y" target="_blank" rel="noopener" aria-label="Play: She Makes The money But He Wants to Control How Its Spent!! 😳😩"><img src="https://i.ytimg.com/vi_webp/noclhYeC31Y/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">She Makes The money But He Wants to Control How Its Spent!! 😳😩</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/Y4kZi6PeTHw" data-id="Y4kZi6PeTHw" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....And THIS HAPPENED"><img src="https://i.ytimg.com/vi_webp/Y4kZi6PeTHw/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">30 Strangers Popped The Balloon....And THIS HAPPENED</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/L9H2xpcOcm0" data-id="L9H2xpcOcm0" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....and THIS HAPPENED!"><img src="https://i.ytimg.com/vi_webp/L9H2xpcOcm0/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">30 Strangers Popped The Balloon....and THIS HAPPENED!</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/kGlK7ynqGZQ" data-id="kGlK7ynqGZQ" target="_blank" rel="noopener" aria-label="Play: THIS UGANDAN GIRL DID IT TO HIM!!"><img src="https://i.ytimg.com/vi_webp/kGlK7ynqGZQ/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">THIS UGANDAN GIRL DID IT TO HIM!!</h3></li>
-<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/5cMC9MGDsRI" data-id="5cMC9MGDsRI" target="_blank" rel="noopener" aria-label="Play: UGANDAN WOMEN WILL SHOCK YOU!"><img src="https://i.ytimg.com/vi_webp/5cMC9MGDsRI/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span><span class="clip-tag" aria-hidden="true">Short</span></a><h3 class="clip-title">UGANDAN WOMEN WILL SHOCK YOU!</h3></li>
+<ul class="clips w-grid w-grid-short">
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/QGjc0vPnzTU" data-id="QGjc0vPnzTU" target="_blank" rel="noopener" aria-label="Play: 1 Man Speed Dates 30 Women- Part One"><img src="https://i.ytimg.com/vi_webp/QGjc0vPnzTU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">1 Man Speed Dates 30 Women- Part One</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/9ABoPXWt1rA" data-id="9ABoPXWt1rA" target="_blank" rel="noopener" aria-label="Play: Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳"><img src="https://i.ytimg.com/vi_webp/9ABoPXWt1rA/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">Is Disscussing Bedroom Intimacy With Friends Healthy? 🙈😎😳</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/O1l7qwcUBBk" data-id="O1l7qwcUBBk" target="_blank" rel="noopener" aria-label="Play: Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳"><img src="https://i.ytimg.com/vi_webp/O1l7qwcUBBk/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">Should A Man Have Access To a Woman&#x27;s Phone? 😔😳😳</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/v6dhZ6NeRDM" data-id="v6dhZ6NeRDM" target="_blank" rel="noopener" aria-label="Play: Do Men Have More Freedom in Marriage? 🥲🙃"><img src="https://i.ytimg.com/vi_webp/v6dhZ6NeRDM/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">Do Men Have More Freedom in Marriage? 🥲🙃</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/0IgwKy4hMP4" data-id="0IgwKy4hMP4" target="_blank" rel="noopener" aria-label="Play: I Will Forgive My Partner If He Cheats! 😏"><img src="https://i.ytimg.com/vi_webp/0IgwKy4hMP4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">I Will Forgive My Partner If He Cheats! 😏</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/7zOE5hx_EC4" data-id="7zOE5hx_EC4" target="_blank" rel="noopener" aria-label="Play: She Refuses To Date A Mommy&#x27;s Boy! 😭😩"><img src="https://i.ytimg.com/vi_webp/7zOE5hx_EC4/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">She Refuses To Date A Mommy&#x27;s Boy! 😭😩</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/AYEcT8tnVmU" data-id="AYEcT8tnVmU" target="_blank" rel="noopener" aria-label="Play: She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon"><img src="https://i.ytimg.com/vi_webp/AYEcT8tnVmU/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">She Said Her Money Is Her Money But His Money is Her Money! 😒😳 #dating #love #poptheballon</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/noclhYeC31Y" data-id="noclhYeC31Y" target="_blank" rel="noopener" aria-label="Play: She Makes The money But He Wants to Control How Its Spent!! 😳😩"><img src="https://i.ytimg.com/vi_webp/noclhYeC31Y/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">She Makes The money But He Wants to Control How Its Spent!! 😳😩</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/Y4kZi6PeTHw" data-id="Y4kZi6PeTHw" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....And THIS HAPPENED"><img src="https://i.ytimg.com/vi_webp/Y4kZi6PeTHw/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">30 Strangers Popped The Balloon....And THIS HAPPENED</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/L9H2xpcOcm0" data-id="L9H2xpcOcm0" target="_blank" rel="noopener" aria-label="Play: 30 Strangers Popped The Balloon....and THIS HAPPENED!"><img src="https://i.ytimg.com/vi_webp/L9H2xpcOcm0/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">30 Strangers Popped The Balloon....and THIS HAPPENED!</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/kGlK7ynqGZQ" data-id="kGlK7ynqGZQ" target="_blank" rel="noopener" aria-label="Play: THIS UGANDAN GIRL DID IT TO HIM!!"><img src="https://i.ytimg.com/vi_webp/kGlK7ynqGZQ/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">THIS UGANDAN GIRL DID IT TO HIM!!</h3></li>
+<li class="clip clip-short"><a class="clip-play" href="https://www.youtube.com/shorts/5cMC9MGDsRI" data-id="5cMC9MGDsRI" target="_blank" rel="noopener" aria-label="Play: UGANDAN WOMEN WILL SHOCK YOU!"><img src="https://i.ytimg.com/vi_webp/5cMC9MGDsRI/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true"></span></a><h3 class="clip-title">UGANDAN WOMEN WILL SHOCK YOU!</h3></li>
 </ul>
 <!-- shorts:end -->
 </div>

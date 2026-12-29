@@ -1,43 +1,27 @@
 #!/usr/bin/env python3
 """Rebuild the video cards on the pages that show them.
 
-Reads data/episodes.json and rewrites the HTML between the markers
-<!-- episodes:start --> and <!-- episodes:end --> in:
-  index.html         a sideways row of the latest videos (HOME_COUNT)
-  watch/index.html   featured video, one row per series, and a wall of Shorts
-                     (only if that page exists and has the markers)
-Each entry in data/episodes.json has a "series" field (a key of SERIES below).
-If it is missing, series_of() works it out from the title.
+Reads data/episodes.json and rewrites the HTML between these markers:
+  index.html         <!-- episodes:start/end -->  one sideways row, one kind of card only: full length videos
+                     when there are at least HOME_MIN_LONG of them, otherwise Shorts
+  watch/index.html   <!-- hero:start/end -->      the newest full length video, centred
+                     <!-- longs:start/end -->     every full length video (16:9 cards)
+                     <!-- shorts:start/end -->    every Short (9:16 cards)
+Optional fields on an entry, used when it is the newest full length video:
+  "headline"  the big title, e.g. "1 Man vs 30 Women" (default: the video title up to the first |)
+  "line"      one short sentence under it
 Run from anywhere:
     python tools/build-episodes.py
 """
 import json
 import re
+import urllib.request
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME_COUNT = 10
-# Order of the rows on the Watch page: key, heading.
-SERIES = [
-    ("speed-dates", "30 Women vs 1 Man and speed dates"),
-    ("pop-the-balloon", "Pop the Balloon"),
-    ("event-recaps", "Event recaps"),
-    ("hot-takes", "Hot takes"),
-]
-
-
-def series_of(ep):
-    if ep.get("series"):
-        return ep["series"]
-    t = ep["title"].lower()
-    if re.search(r"30 women|1 man|speed date", t):
-        return "speed-dates"
-    if re.search(r"pop the balloon|popped the balloon", t):
-        return "pop-the-balloon"
-    if re.search(r"event|recap|social", t):
-        return "event-recaps"
-    return "hot-takes"
+HOME_MIN_LONG = 4
 
 
 def card(ep):
@@ -45,13 +29,12 @@ def card(ep):
     vid = ep["id"]
     url = ("https://www.youtube.com/shorts/" if short else "https://www.youtube.com/watch?v=") + vid
     title = escape(ep["title"], quote=True)
-    tag = '<span class="clip-tag" aria-hidden="true">Short</span>' if short else ""
     return (
         '<li class="clip %s"><a class="clip-play" href="%s" data-id="%s" target="_blank" rel="noopener" aria-label="Play: %s">'
         '<img src="https://i.ytimg.com/vi_webp/%s/hqdefault.webp" alt="" width="480" height="360" loading="lazy" decoding="async">'
-        '<span class="play-icon" aria-hidden="true"></span>%s</a>'
+        '<span class="play-icon" aria-hidden="true"></span></a>'
         '<h3 class="clip-title">%s</h3></li>'
-    ) % ("clip-short" if short else "clip-long", url, vid, title, vid, tag, title)
+    ) % ("clip-short" if short else "clip-long", url, vid, title, vid, title)
 
 
 def row(items):
@@ -64,46 +47,43 @@ def row(items):
     )
 
 
-ARROW_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
-ARROW_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+def thumb(vid):
+    """The sharp 1280x720 picture when YouTube has one, else the small one."""
+    url = "https://i.ytimg.com/vi_webp/%s/%s.webp"
+    try:
+        urllib.request.urlopen(urllib.request.Request(url % (vid, "maxresdefault"), method="HEAD"), timeout=8)
+        return url % (vid, "maxresdefault"), 1280, 720
+    except OSError:
+        return url % (vid, "hqdefault"), 480, 360
 
 
-def series_row(key, name, items):
-    rid = "row-" + key
-    arrows = ""
-    if len(items) > 3:
-        arrows = (
-            '<div class="row-ctrl">'
-            '<button class="row-btn" type="button" data-target="%s" data-dir="prev" aria-label="Previous in %s" hidden>%s</button>'
-            '<button class="row-btn" type="button" data-target="%s" data-dir="next" aria-label="Next in %s" hidden>%s</button>'
-            "</div>"
-        ) % (rid, escape(name, quote=True), ARROW_PREV, rid, escape(name, quote=True), ARROW_NEXT)
-    cards = "\n".join(card(e) for e in items)
+def hero(ep):
+    vid = ep["id"]
+    title = escape(ep["title"], quote=True)
+    text = ep.get("headline") or ep["title"].split("|")[0].strip()
+    parts = re.split(r"\s(vs\.?|&)\s", text, maxsplit=1, flags=re.I)
+    if len(parts) == 3:
+        words = '<span class="w">%s</span> <em class="w amp">%s</em><i class="br"></i> <span class="w">%s</span>' % (
+            escape(parts[0]), escape(parts[1].rstrip(".").lower()), escape(parts[2]))
+    else:
+        words = '<span class="w">%s</span>' % escape(text)
+    src, w, h = thumb(vid)
     return (
-        '<div class="series">'
-        '<div class="clips-head"><h3 class="series-name">%s <span class="series-count">%d</span></h3>%s</div>'
-        '<div class="clips-row" id="%s" tabindex="0" role="region" aria-label="%s, scroll sideways">'
-        '<ul class="clips">\n%s\n</ul></div></div>'
-    ) % (escape(name), len(items), arrows, rid, escape(name, quote=True), cards)
+        '<p class="tag" id="tag"><i></i><span>Latest episode</span><i></i></p>\n'
+        '<h1 class="name%s" id="name">%s</h1>\n'
+        '<p class="w-line">%s</p>\n'
+        '<div class="w-vid" data-depth="9"><div class="px"><div class="an"><div class="clip clip-long w-frame">'
+        '<a class="clip-play" href="https://www.youtube.com/watch?v=%s" data-id="%s" target="_blank" rel="noopener" aria-label="Play: %s">'
+        '<img src="%s" alt="" width="%d" height="%d" fetchpriority="high" decoding="async">'
+        '<span class="play-icon" aria-hidden="true"></span></a></div></div></div></div>'
+    ) % (" long" if len(text) > 20 else "", words, escape(ep.get("line") or "The newest full episode from the show."),
+         vid, vid, title, src, w, h)
 
 
-def watch(eps):
-    """Featured (newest long video), series rows, and the Shorts wall.
-    Returns three HTML strings that watch/index.html holds between its own markers."""
-    if not eps:
+def grid(items, kind):
+    if not items:
         return '<p>New videos are coming soon.</p>'
-    longs = [e for e in eps if not e.get("short")]
-    featured = ""
-    if longs:
-        featured = '<div class="feature">%s</div>' % ('<ul class="clips">\n%s\n</ul>' % card(longs[0]))
-    rows = []
-    for key, name in SERIES:
-        items = [e for e in eps if series_of(e) == key]
-        if items:
-            rows.append(series_row(key, name, items))
-    shorts = [e for e in eps if e.get("short")]
-    wall = '<ul class="clips shorts-wall">\n%s\n</ul>' % "\n".join(card(e) for e in shorts)
-    return featured, "\n".join(rows), wall
+    return '<ul class="clips w-grid w-grid-%s">\n%s\n</ul>' % (kind, "\n".join(card(e) for e in items))
 
 
 def rewrite(path, html, name="episodes"):
@@ -121,13 +101,14 @@ def rewrite(path, html, name="episodes"):
 
 def main():
     eps = json.loads((ROOT / "data" / "episodes.json").read_text(encoding="utf-8"))
-    rewrite(ROOT / "index.html", row(eps[:HOME_COUNT]))
-    if eps:
-        featured, rows, wall = watch(eps)
-        page = ROOT / "watch" / "index.html"
-        rewrite(page, featured, "feature")
-        rewrite(page, rows, "series")
-        rewrite(page, wall, "shorts")
+    longs = [e for e in eps if not e.get("short")]
+    shorts = [e for e in eps if e.get("short")]
+    rewrite(ROOT / "index.html", row((longs if len(longs) >= HOME_MIN_LONG else shorts)[:HOME_COUNT]))
+    page = ROOT / "watch" / "index.html"
+    rewrite(page, hero(longs[0]) if longs else '<h1 class="name" id="name">Watch</h1>', "hero")
+    rewrite(page, grid(longs, "long"), "longs")
+    rewrite(page, grid(shorts, "short"), "shorts")
+    print("%d full length, %d Shorts" % (len(longs), len(shorts)))
 
 
 if __name__ == "__main__":

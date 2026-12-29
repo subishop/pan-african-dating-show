@@ -6,7 +6,7 @@ It is plain HTML, CSS and a little vanilla JavaScript. There is no framework and
 
 ## Updating the episode list
 
-Edit `data/episodes.json` (newest first: id, title, date, short), then run:
+Edit `data/episodes.json` (newest first: id, title, date, short, and optionally headline and line for the Watch hero), then run:
 
     python tools/build-episodes.py
 

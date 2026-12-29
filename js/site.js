@@ -85,6 +85,38 @@
     })(t0);
   }, 0.6);
 
+  /* Entrances that play once (Watch). The hidden start state is only added here, so without JS or with
+     reduced motion nothing is ever hidden. */
+  if (!rm && "IntersectionObserver" in w) {
+    $$(".w-edge g").forEach(function (g) {      /* an outline twin of each marking, to draw */
+      var line = g.firstElementChild.cloneNode();
+      line.setAttribute("class", "l");
+      line.setAttribute("pathLength", "1");
+      g.appendChild(line);
+    });
+    $$("[data-reveal],.w-grid>.clip").forEach(function (el) { el.classList.add("rv-wait"); });
+    var show = function (el) {
+      if (!el.classList.contains("rv-wait")) return;
+      el.classList.remove("rv-wait");
+      el.classList.add("rv-in");
+    };
+    /* A grid row arrives together (offsetTop ignores the starting offsets), so there is never a hole in a row. */
+    watch(".rv-wait", function (el) {
+      if (!el.matches(".w-grid>.clip")) return show(el);
+      var top = el.offsetTop;
+      $$(".clip", el.parentNode).forEach(function (c) { if (c.offsetTop === top) show(c); });
+    }, 0, "0px 0px -10% 0px");
+  }
+
+  /* A thumbnail still downloading is held back, then fades in whole: never a half painted card. */
+  $$(".clip-play img:not([fetchpriority])").forEach(function (img) {
+    if (img.complete) return;
+    function done() { img.classList.remove("loading"); }
+    img.classList.add("loading");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+
   /* Row arrows. */
   $$(".row-btn").forEach(function (b) {
     b.hidden = false;
