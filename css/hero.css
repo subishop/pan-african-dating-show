@@ -23,18 +23,32 @@
 
 /* ===== palette ===== */
 .ss-hero{
-  --ground:#141012; --top-tone:#241f22; --top-op:1;
   --cream:#F4EADB; --red:#E3241F; --yellow:#FFC21A; --pink:#C2356B;
-  --low:var(--cream); --low-op:.9;
-  --ink:#141012;
+  /* Page colours. A page changes them by setting --pg-* on its body (see PAGE COLOURS below);
+     what follows each comma is the home page. */
+  --ground:var(--pg-ground,#141012);             /* flat ground */
+  --ground-rgb:var(--pg-ground-rgb,20,16,18);    /* the same colour, for the bottom fade */
+  --top-tone:var(--pg-tone,#241f22); --top-op:1; /* quiet upper pattern, just off the ground */
+  --low:var(--pg-low,var(--cream)); --low-op:var(--pg-low-op,.9);   /* lower pattern */
+  --text:var(--pg-text,var(--cream));            /* headline, labels, hairlines */
+  --accent:var(--pg-accent,var(--red));          /* the & or vs */
+  --btn:var(--pg-btn,var(--red)); --btn-text:var(--pg-btn-text,var(--cream)); --btn-hover:var(--pg-btn-hover,#f03a35);
+  --ink:var(--ground);                           /* halo behind small words over the pattern */
 }
+/* ===== PAGE COLOURS: <body data-theme="..."> ===== */
+body[data-theme=purple]{
+  --pg-ground:#5E3A66; --pg-ground-rgb:94,58,102; --pg-tone:#52325A;
+  --pg-low:#F4EADB; --pg-text:#F4EADB; --pg-accent:#FFC21A;
+  --pg-btn:#E3241F; --pg-btn-text:#F4EADB; --pg-btn-hover:#f03a35;
+}
+body[data-theme] .site-header:not(.scrolled){--cur:var(--pg-accent)}   /* current page underline, page top */
 
-.ss-hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;background:var(--ground);color:var(--cream);font-family:Poppins,sans-serif;isolation:isolate}
+.ss-hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;background:var(--ground);color:var(--text);font-family:Poppins,sans-serif;isolation:isolate}
 .ss-hero *{box-sizing:border-box}
 /* hold the preview's text settings whatever the page's own stylesheet says */
 .ss-hero{font-size:medium;line-height:normal;letter-spacing:normal}
 .ss-hero .name{letter-spacing:normal}
-.ss-hero :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.ss-hero :focus-visible{outline:3px solid var(--pg-focus,var(--yellow));outline-offset:3px}
 .stage{position:absolute;inset:0;container:stage/size}
 .scene{position:absolute;inset:0;
   /* design size 1440x780 (desktop). --u is one design pixel at the current size. */
@@ -109,7 +123,7 @@
 .pat.ink{background:none}
 .pat.ink canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .ss-hero.is-inking .lay .pat:not(.ink){opacity:.002 !important}   /* !important: also beats the spark flash, should the drawing be running late */
-.ss-hero[data-low=cream]{--low:var(--cream);--low-op:.9}
+.ss-hero[data-low=cream]{--low:var(--pg-low,var(--cream));--low-op:var(--pg-low-op,.9)}
 .ss-hero[data-low=red]{--low:var(--red);--low-op:.95}
 .ss-hero[data-low=yellow]{--low:var(--yellow);--low-op:.95}
 .ss-hero[data-low=pink]{--low:var(--pink);--low-op:.95}
@@ -127,7 +141,7 @@
   display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;transform:translateX(calc(-36*var(--u)))}
 .name .w{display:block}
 .name .w-sip{justify-self:end;margin-right:.04em;letter-spacing:.08em}
-.name .amp{font-family:Cormorant,serif;font-style:italic;font-weight:500;color:var(--red);text-transform:none;font-size:.82em;position:relative;top:.02em}
+.name .amp{font-family:Cormorant,serif;font-style:italic;font-weight:500;color:var(--accent);text-transform:none;font-size:.82em;position:relative;top:.02em}
 .name .w-spark{justify-self:start;margin-left:.12em}
 @container stage (aspect-ratio < 1.05) or (max-width:700px){
   .tag{top:calc(var(--name-top) - 28px)}
@@ -168,20 +182,20 @@
 .cta-wrap{position:absolute;left:0;right:0;top:calc(var(--gy) + var(--cta-dy)*var(--u));display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .cta{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
   box-sizing:border-box;min-width:calc(var(--cta-w)*var(--u));gap:calc(14*var(--u));height:calc(var(--cta-h)*var(--u));padding:0 calc(var(--cta-pad)*var(--u));
-  background:var(--red);color:var(--cream);font-weight:500;font-size:max(11px,calc(var(--cta-fs)*var(--u)));letter-spacing:calc(var(--cta-ls)*1em);
+  background:var(--btn);color:var(--btn-text);font-weight:500;font-size:max(11px,calc(var(--cta-fs)*var(--u)));letter-spacing:calc(var(--cta-ls)*1em);
   text-transform:uppercase;white-space:nowrap;border-radius:2px;text-decoration:none;transition:background .2s}
-.cta:hover{background:#f03a35}
+.cta:hover{background:var(--btn-hover)}
 .cta svg{flex:none;width:calc(22*var(--u));height:auto;min-width:16px}
-.free{margin-top:calc(var(--free-gap)*var(--u));text-align:center;font-weight:500;text-transform:uppercase;color:var(--cream);opacity:.9;white-space:nowrap;
+.free{margin-top:calc(var(--free-gap)*var(--u));text-align:center;font-weight:500;text-transform:uppercase;color:var(--text);opacity:.9;white-space:nowrap;
   font-size:max(9px,calc(var(--free-fs)*var(--u)));letter-spacing:.3em;padding-left:.3em;
   text-shadow:0 0 10px var(--ink),0 0 6px var(--ink),0 0 3px var(--ink)}
 .fact{position:absolute;bottom:calc(var(--fact-b)*var(--u) - 4px);width:calc(var(--fact-w)*var(--u));min-width:max-content;font-weight:500;text-transform:uppercase;white-space:nowrap;
-  font-size:max(9px,calc(var(--fact-fs)*var(--u)));letter-spacing:calc(var(--fact-ls)*1em);color:var(--cream)}
+  font-size:max(9px,calc(var(--fact-fs)*var(--u)));letter-spacing:calc(var(--fact-ls)*1em);color:var(--text)}
 .fact::before{content:"";display:block;height:1px;background:currentColor;opacity:.5;margin-bottom:calc(var(--fact-mg)*var(--u))}
 .fact.l{left:calc(var(--side)*var(--u))}
 .fact.r{right:calc(var(--side)*var(--u));text-align:right}
 /* a soft dark floor under the facts so cream text reads over the bright colour layer */
-.floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(20,16,18,.9),rgba(20,16,18,.72) 48%,rgba(20,16,18,0))}
+.floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(var(--ground-rgb),.9),rgba(var(--ground-rgb),.72) 48%,rgba(var(--ground-rgb),0))}
 
 /* ===== load sequence: JS-free default is the final frame. JS adds .hero-prep until it has started the animations ===== */
 .hero-prep .ss-hero .an,.hero-prep .ss-hero .tag,.hero-prep .ss-hero .tag i,.hero-prep .ss-hero .name .w,.hero-prep .ss-hero .cta-wrap,.hero-prep .ss-hero .fact,.hero-prep .ss-hero .floor{opacity:0}

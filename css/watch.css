@@ -10,11 +10,11 @@ body.watch main>.w-hero{border-top:0}
   --lines:1; --fs:min(6.6vw,12svh); --gap:.9rem;
   --fixed:calc(var(--hh) + var(--fs) + 15.5rem);                     /* everything in the column except the video */
   --fw:max(240px,min(100vw - 2.5rem,62rem,(100svh - var(--fixed))*1.7778));
-  --u:1px; --cx:50cqw; --pat-w:max(560px,min(62.5vw,115svh));
+  --u:1px; --cx:50cqw; --pat-w:max(560px,min(62.5vw,115svh),90svh);   /* 90svh: the lower piece always runs past the foot, no marking cut */
   --gy:calc(var(--hh) + var(--fs)*var(--lines)*.98 + 8rem + var(--fw)*.5625*.72);   /* the join: low on the video */
   container-type:inline-size;height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:var(--hh) 0 0;text-align:center}
 .w-hero .lay-top,.w-hero .lay-low{inset:-60px}
-.w-hero .floor{height:7rem;z-index:3}
+.w-hero .floor{height:7rem;z-index:3;background:linear-gradient(to top,rgb(var(--ground-rgb)),rgba(var(--ground-rgb),.72) 48%,rgba(var(--ground-rgb),0))}
 .w-col{position:relative;z-index:4;flex:1;display:flex;flex-direction:column;align-items:center;padding:.5rem 1.25rem 1.5rem}
 .w-col .px{position:relative;inset:auto}
 .w-col .an{position:relative;inset:auto}
@@ -23,9 +23,9 @@ body.watch main>.w-hero{border-top:0}
 .w-hero .name.long{font-size:calc(var(--fs)*.7);max-width:20ch}
 .w-hero .name .br{display:none}
 .w-hero .name .amp{margin:0}
-.w-line{margin:.6rem 0 0;font:500 14px/1.5rem Poppins,sans-serif;text-shadow:0 0 8px var(--ground),0 0 4px var(--ground)}
+.w-line{margin:.6rem 0 0;font:500 14px/1.5rem Poppins,sans-serif}
 .w-vid{width:var(--fw);max-width:100%;margin-top:1.1rem}
-.w-hero .w-frame{width:100%;padding:5px;border:1px solid rgba(244,234,219,.75);border-radius:3px;background:var(--ground)}
+.w-hero .w-frame{width:100%;padding:5px;border:1px solid var(--pg-frame,rgba(244,234,219,.75));border-radius:3px;background:var(--ground)}
 .w-hero .w-frame .play-icon{width:5rem;height:3.5rem;margin:-1.75rem 0 0 -2.5rem}
 .w-hero .w-frame .play-icon::after{left:1.95rem;top:1rem;border-width:.75rem 0 .75rem 1.3rem}
 .w-hero .cta-wrap{position:static;margin-top:1.5rem}
@@ -34,7 +34,7 @@ body.watch main>.w-hero{border-top:0}
 .hero-prep .w-hero .w-line{opacity:0}
 .ss-hero.w-hero.is-moving .px{will-change:transform}
 @media(max-width:700px){
-  .ss-hero.w-hero{--lines:2;--fs:min(19vw,10svh);--fixed:calc(var(--hh) + var(--fs)*2 + 14rem);--pat-w:560px;height:auto;min-height:100vh;min-height:100svh}
+  .ss-hero.w-hero{--lines:2;--fs:min(19vw,10svh);--fixed:calc(var(--hh) + var(--fs)*2 + 14rem);--pat-w:max(560px,90svh);height:auto;min-height:100vh;min-height:100svh}
   .w-hero .name .br{display:block;flex-basis:100%;height:0}
 }
 @media(min-width:901px){.w-hero .tag{font-size:16px}}
@@ -44,7 +44,9 @@ body.watch main>.w-hero{border-top:0}
 /* ===== the two video sections ===== */
 .w-sec{position:relative;overflow:hidden;overflow:clip;padding:4.5rem 0 5rem;text-align:center}
 .w-full{background:var(--cream);color:var(--ink)}
-.w-shorts{background:var(--ink);color:var(--cream);padding-top:1.5rem}
+.w-shorts{background:var(--pg-tone,var(--ink));color:var(--pg-text,var(--cream));padding-top:1.5rem}
+.w-shorts .w-head h2 em{color:var(--pg-accent,var(--red))}
+.w-shorts :focus-visible{outline-color:var(--pg-accent,var(--red))}
 .w-sec :focus-visible{outline-color:var(--red)}
 .w-head{margin-bottom:2.5rem}
 .w-mask{overflow:hidden;padding-top:.08em}
