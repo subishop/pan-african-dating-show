@@ -96,14 +96,17 @@ body[data-head=red] .site-header{--fg:var(--cream);--cur:var(--cream)}
 body[data-head=dark] .h-bar :focus-visible,body[data-head=red] .h-bar :focus-visible,.scrolled .h-bar :focus-visible,.menu :focus-visible{outline-color:var(--yellow)}
 @media(min-width:900px){
 body{--hh:clamp(72px,10vh,84px)}
-.h-bar{--v:min(1vw,19px);--bw:calc(76*var(--v));--from:1.25;--in:19;--out:39}
-.scrolled .h-bar{--in:14;--out:28.5}
+.h-bar{--v:min(1vw,19px);--bw:calc(76*var(--v));--from:1.25;--g:13;--e:43}
+.scrolled .h-bar{--g:8.5;--e:34}
 .h-bar::before{top:calc(50% - 30px);bottom:auto;height:60px}
 .h-bar ul{display:block}
-.h-l li:first-child{--d:calc(var(--out)*-1*var(--v))}
-.h-l li:last-child{--d:calc(var(--in)*-1*var(--v))}
-.h-r li:first-child{--d:calc(var(--in)*var(--v))}
-.h-r li:last-child{--d:calc(var(--out)*var(--v))}
+/* --e: centre line to the outer edge of Home and About (the same both sides). --g: centre line to the inner edge of Events.
+   The px figures allow for word widths, so each side of the logo is evenly spaced (three words left, two right). */
+.h-l li:nth-child(1){--d:calc(var(--e)*-1*var(--v) + 26px)}
+.h-l li:nth-child(2){--d:calc((var(--g) + var(--e))*-.5*var(--v) - 8px)}
+.h-l li:nth-child(3){--d:calc(var(--g)*-1*var(--v) - 33px)}
+.h-r li:first-child{--d:calc(var(--e)*.5*var(--v) - 9px)}
+.h-r li:last-child{--d:calc(var(--e)*var(--v) - 29px)}
 .h-bar .h-logo{left:50%;transform:translate(-50%,-50%);transform-origin:50% 50%}
 .h-bar .h-logo img{height:46px}
 .scrolled .h-bar .h-logo{transform:translate(-50%,-50%) scale(.8)}
@@ -127,14 +130,14 @@ html.menu-open{overflow:hidden}
 .menu nav{flex:1 0 auto;display:grid;align-content:center;justify-items:center;padding:1rem 16px}
 .menu ul{list-style:none;margin:0;padding:0;width:min(100%,20rem);text-align:center}
 .menu li+li{border-top:1px solid rgba(244,234,219,.18)}
-.menu li a{display:block;padding:.18em 0;font:400 clamp(2.6rem,min(15vw,9.5vh),5.5rem)/1.1 Anton,sans-serif;letter-spacing:.02em;text-decoration:none}
+.menu li a{display:block;padding:.18em 0;font:400 clamp(2.6rem,min(15vw,8.8vh),5.5rem)/1.1 Anton,sans-serif;letter-spacing:.02em;text-decoration:none}
 .menu li a[aria-current=page]{color:var(--red)}
 .menu-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:0 16px max(1.25rem,env(safe-area-inset-bottom));font-size:11px}
 .menu-foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .menu-foot .mf-event{font-size:13px;letter-spacing:.18em;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.6em}
 .menu-foot div{display:flex;gap:2rem;opacity:.85}
 .menu.open li,.menu.open .menu-foot{animation:menu-rise .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms + 20ms)}
-.menu li:nth-child(2){--i:1}.menu li:nth-child(3){--i:2}.menu li:nth-child(4){--i:3}.menu-foot{--i:4}
+.menu li:nth-child(2){--i:1}.menu li:nth-child(3){--i:2}.menu li:nth-child(4){--i:3}.menu li:nth-child(5){--i:4}.menu-foot{--i:5}
 @keyframes menu-rise{from{opacity:0;transform:translateY(22px)}}
 
 /* no JS: the header stays in the page and shows every link */
