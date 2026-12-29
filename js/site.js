@@ -88,12 +88,6 @@
   /* Entrances that play once (Watch). The hidden start state is only added here, so without JS or with
      reduced motion nothing is ever hidden. */
   if (!rm && "IntersectionObserver" in w) {
-    $$(".w-edge g").forEach(function (g) {      /* an outline twin of each marking, to draw */
-      var line = g.firstElementChild.cloneNode();
-      line.setAttribute("class", "l");
-      line.setAttribute("pathLength", "1");
-      g.appendChild(line);
-    });
     $$("[data-reveal],.w-grid>.clip").forEach(function (el) { el.classList.add("rv-wait"); });
     var show = function (el) {
       if (!el.classList.contains("rv-wait")) return;
