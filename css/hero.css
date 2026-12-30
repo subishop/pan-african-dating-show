@@ -164,7 +164,6 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
   .name .amp{font-size:.8em;margin:0 .14em}
   .name .w-spark{margin:0}
   .ss-hero .cta-wrap{top:calc(var(--gy) + var(--fig)*.21 + 16px)}
-  .ss-hero .cta{gap:14px}      /* the words never crowd the arrow */
   .ss-hero .free{opacity:1;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 6px var(--ink),0 0 6px var(--ink),0 0 12px var(--ink),0 0 12px var(--ink)}
   /* the cut off feet of the two photos fade out instead of ending on a line */
   .fig .an{-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
@@ -194,12 +193,12 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
 /* words in front */
 .front{position:absolute;inset:0;z-index:10}
 .cta-wrap{position:absolute;left:0;right:0;top:calc(var(--gy) + var(--cta-dy)*var(--u));display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.cta{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
-  box-sizing:border-box;min-width:calc(var(--cta-w)*var(--u));gap:calc(14*var(--u));height:calc(var(--cta-h)*var(--u));padding:0 calc(var(--cta-pad)*var(--u));
-  background:var(--btn);color:var(--btn-text);font-weight:500;font-size:max(11px,calc(var(--cta-fs)*var(--u)));letter-spacing:calc(var(--cta-ls)*1em);
+.cta{pointer-events:auto;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;min-width:calc(var(--cta-w)*var(--u));height:calc(var(--cta-h)*var(--u));padding:0 calc(var(--cta-pad)*var(--u));
+  background:var(--btn);color:var(--btn-text);font-weight:700;font-size:max(11px,calc(var(--cta-fs)*var(--u)));letter-spacing:calc(var(--cta-ls)*1em);text-indent:calc(var(--cta-ls)*1em);line-height:1;
   text-transform:uppercase;white-space:nowrap;border-radius:2px;text-decoration:none;transition:background .2s}
 .cta:hover{background:var(--btn-hover)}
-.cta svg{flex:none;width:calc(22*var(--u));height:auto;min-width:16px}
+.cta.wide{padding:0 calc((var(--cta-pad) + 14)*var(--u))}  /* text-indent above balances the letter spacing after the last letter */
 .free{margin-top:calc(var(--free-gap)*var(--u));text-align:center;font-weight:500;text-transform:uppercase;color:var(--text);opacity:.9;white-space:nowrap;
   font-size:max(9px,calc(var(--free-fs)*var(--u)));letter-spacing:.3em;padding-left:.3em;
   text-shadow:0 0 10px var(--ink),0 0 6px var(--ink),0 0 3px var(--ink)}

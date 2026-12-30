@@ -124,7 +124,7 @@ body.sns .h-bar li a{font-weight:700}
 .tap:disabled{pointer-events:none}
 .story-ctrl{display:flex;align-items:center;gap:.75rem;margin-top:1rem}
 .story-ctrl .count{margin:0 auto 0 .25rem;font-weight:700;font-variant-numeric:tabular-nums}
-.story-ctrl .btn{min-height:2.75rem;border-radius:2px;font-weight:500;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--ink);background:none;color:var(--ink)}
+.story-ctrl .btn{min-height:2.75rem;border-radius:2px;font-weight:700;font-size:.75rem;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--ink);background:none;color:var(--ink)}
 .story-ctrl .btn-yellow{background:var(--ink);color:var(--cream)}
 .story-ctrl .btn:disabled{opacity:.35;cursor:default;transform:none}
 .story-hint{margin:.75rem 0 0;font-size:.875rem;text-align:center}
@@ -200,8 +200,8 @@ body.sns .h-bar li a{font-weight:700}
 .act .w-btn{width:100%;max-width:22rem;padding:0 .75rem}
 .sns-next .hint{margin-top:1.25rem}
 .sns-wait h2{margin:0 0 1.75rem}
-@media(max-width:480px){.sns-wait .w-btn{max-width:100%;height:auto;min-height:3.125rem;padding:.6rem 1.25rem;white-space:normal;text-align:center;line-height:1.5;font-size:12px}}
-@media(max-width:380px){.sns .w-btn{letter-spacing:.12em;padding:0 1rem;min-width:0;font-size:12px}}
+@media(max-width:480px){.sns-wait .w-btn{max-width:100%;height:auto;min-height:3.125rem;padding:.6rem 1.25rem .6rem calc(1.25rem + .2em);text-indent:0;white-space:normal;text-align:center;line-height:1.5;font-size:12px}}
+@media(max-width:380px){.sns .w-btn{letter-spacing:.12em;text-indent:.12em;padding:0 1rem;min-width:0;font-size:12px}.sns .w-btn.wide{padding:0 2.125rem}.sns .sns-wait .w-btn{text-indent:0;line-height:1.5;padding:.6rem 1rem .6rem calc(1rem + .12em)}}
 
 /* ---------- entrances: one of its own for each section (site.js: .rv-wait, then .rv-in) ---------- */
 /* game: the three lines rise in turn, the two passes come in from either side */
@@ -260,7 +260,7 @@ body.sns .h-bar li a{font-weight:700}
 .js .tbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:.75rem;padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom));background:var(--pg-bar,var(--ink));border-top:1px solid rgba(244,234,219,.16);color:var(--cream);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
 .js .tbar.show{transform:none;visibility:visible;transition:transform .3s}
 .tbar p{margin:0;flex:1;font-size:.75rem;font-weight:700;line-height:1.3}
-.sns .tbar .w-btn{min-width:0;height:2.75rem;padding:0 .75rem;font-size:11px;letter-spacing:.12em}
+.sns .tbar .w-btn{min-width:0;height:2.75rem;padding:0 .75rem;font-size:11px;letter-spacing:.12em;text-indent:.12em}
 }
 
 /* ===== The events listing, in pink. The page carries "sns evl": everything above applies (hero, cream and coloured
@@ -292,9 +292,8 @@ body[data-theme=pink] .site-footer h2 em,body[data-theme=red] .site-footer h2 em
 .ev-facts{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 .6rem;padding:.3rem 0;list-style:none;border-block:1px solid rgba(20,16,18,.4);font-size:.875rem;font-weight:700;line-height:1.5}
 .ev-facts li{padding:0 .6rem}
 .ev-facts li+li{border-left:1px solid rgba(20,16,18,.4)}
-.ev-ticket .cta{justify-content:center;gap:1rem;width:100%;height:3.125rem;padding:0 1rem;background:#C2356B;color:var(--cream);font-size:13px;letter-spacing:.2em}
+.ev-ticket .cta{width:100%;height:3.125rem;padding:0 1rem;background:#C2356B;color:var(--cream);font-size:13px;letter-spacing:.2em;text-indent:.2em}
 .ev-ticket .cta:hover{background:#a92a5a}
-.ev-ticket .cta svg{width:22px}
 .ev-more{margin:.35rem 0 .1rem;font-size:.75rem;line-height:1.5}
 .ev-more a{display:inline-block;padding:.25rem 0;font-weight:700}
 @media(max-width:700px){

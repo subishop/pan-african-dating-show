@@ -33,8 +33,8 @@ body.watch main>.w-hero{border-top:0}
 .w-hero .w-frame .play-icon{width:5rem;height:3.5rem;margin:-1.75rem 0 0 -2.5rem}
 .w-hero .w-frame .play-icon::after{left:1.95rem;top:1rem;border-width:.75rem 0 .75rem 1.3rem}
 .w-hero .cta-wrap{position:static;margin-top:1.5rem}
-.w-hero .cta{min-width:15rem;height:3.125rem;padding:0 1.5rem;gap:1rem;font-size:13px;letter-spacing:.2em}
-.w-hero .cta svg{width:22px}
+.w-hero .cta{min-width:15rem;height:3.125rem;padding:0 1.5rem;font-size:13px;letter-spacing:.2em;text-indent:.2em}
+.w-hero .cta.wide{padding:0 2.375rem}
 .hero-prep .w-hero .w-line{opacity:0}
 .ss-hero.w-hero.is-moving .px{will-change:transform}
 @media(max-width:700px){
@@ -101,9 +101,11 @@ body.watch main>.w-hero{border-top:0}
 .w-sub h2{margin:1.25rem 0 0;font:400 clamp(3rem,1rem + 9vw,8rem)/1.02 Anton,sans-serif;letter-spacing:.01em;text-transform:uppercase}
 .w-sub h2 em{font-family:Cormorant,serif;font-weight:500;color:var(--pg-accent,var(--red));text-transform:none;letter-spacing:0}
 .w-sub-line{margin:1rem 0 0;max-width:30rem;font-weight:500;font-size:.9375rem}
-.w-btn{display:inline-flex;align-items:center;justify-content:center;gap:1rem;min-width:15rem;height:3.125rem;margin-top:1.75rem;padding:0 1.5rem;border-radius:2px;
-  background:var(--pg-btn,var(--red));color:var(--pg-btn-text,var(--cream));font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background .2s}
+.w-btn{display:inline-flex;align-items:center;justify-content:center;min-width:15rem;height:3.125rem;margin-top:1.75rem;padding:0 1.5rem;border-radius:2px;
+  background:var(--pg-btn,var(--red));color:var(--pg-btn-text,var(--cream));font-size:13px;line-height:1;font-weight:700;letter-spacing:.2em;text-indent:.2em;text-align:center;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background .2s}
 .w-btn:hover{background:var(--pg-btn-hover,#f03a35)}
+.w-btn.wide{padding:0 2.375rem}
+@media(max-width:360px){.w-btn.wide{min-width:min(18.25rem,100%);max-width:100%;padding:0 .5rem}}
 .w-follow{display:flex;justify-content:center;gap:2rem;margin:1.75rem 0 0;padding:0;list-style:none}
 .w-follow a{display:inline-flex;align-items:center;min-height:44px;font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.6em}
 .w-sub :focus-visible{outline-color:var(--pg-accent,var(--red))}
