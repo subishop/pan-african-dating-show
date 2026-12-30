@@ -210,6 +210,29 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
 /* a soft dark floor under the facts so cream text reads over the bright colour layer */
 .floor{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor-h)*var(--u));z-index:9;pointer-events:none;background:linear-gradient(to top,rgba(var(--ground-rgb),.9),rgba(var(--ground-rgb),.72) 48%,rgba(var(--ground-rgb),0))}
 
+/* ===== on scroll only: the foot fade lifts and the cream markings become the fringe of the cream section below =====
+   js/site.js sets --sp (data-scroll on the hero) and html.sp. At the top of the page --fringe is 0 and every value below is
+   the resting one. Without html.sp (no JS, reduced motion, weak device) none of this applies. */
+.sp .ss-hero[data-scroll]{--fringe:clamp(0,var(--sp,0),1)}
+.sp:not(.hero-prep) .ss-hero[data-scroll] .lay-low .pat:not(.ink){opacity:calc(.9 + var(--fringe)*.1)}
+/* home: the dark floor lifts, the small words leave before the markings reach full strength, and the cream band below
+   comes up a little faster than the hero, over the couple's feet */
+.sp:not(.hero-prep) .home .ss-hero .floor{opacity:calc(1 - var(--fringe))}
+.sp:not(.hero-prep) .home .ss-hero .fact{opacity:clamp(0,1 - var(--fringe)*4,1)}
+.sp:not(.hero-prep) .home .ss-hero .free{opacity:clamp(0,.9 - var(--fringe)*3.6,1)}
+@container stage (aspect-ratio < 1.05) or (max-width:700px){
+  .sp:not(.hero-prep) .home .ss-hero .free{opacity:clamp(0,1 - var(--fringe)*4,1)}
+}
+.sp .home .h-proof{--fringe:clamp(0,var(--sp,0),1);--rise:min(70px,7svh);position:relative;z-index:1;transform:translateY(calc(clamp(0,var(--fringe)*2,1)*-1*var(--rise)))}
+/* upright screens: the join starts higher up, so the change takes less scroll */
+@media (max-aspect-ratio:21/20){
+  .sp .ss-hero[data-scroll],.sp .home .h-proof{--fringe:clamp(0,var(--sp,0)*2.8,1)}
+  .sp .home .h-proof{--rise:50px}
+}
+@media (min-width:701px) and (max-aspect-ratio:21/20){
+  .sp .home .h-proof{--rise:112px}
+}
+
 /* ===== load sequence: JS-free default is the final frame. JS adds .hero-prep until it has started the animations ===== */
 .hero-prep .ss-hero .an,.hero-prep .ss-hero .tag,.hero-prep .ss-hero .tag i,.hero-prep .ss-hero .name .w,.hero-prep .ss-hero .cta-wrap,.hero-prep .ss-hero .fact,.hero-prep .ss-hero .floor{opacity:0}
 .hero-prep .ss-hero .ray,.hero-prep .ss-hero .dot,.hero-prep .ss-hero .glow{opacity:0}

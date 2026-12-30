@@ -150,6 +150,16 @@ html.menu-open{overflow:hidden}
 :root:not(.js) .h-bar li a{font-size:11px;letter-spacing:.14em}
 }
 
+/* A patterned section sits straight above the footer (data-pattern-flow on the footer, placed by js/site.js): one field
+   across the join, only the two colours change. The section's foot fade and the footer's ragged start step aside. */
+.flow .w-pat.flows-down::after{display:none}
+/* the footer overlaps by a pixel and paints its ground from just below that, so no hairline shows where a fractional
+   edge falls. ::before (the ragged start elsewhere) is that ground here. */
+.flow .site-footer[data-pattern-flow]{margin-top:-1px;background:none}
+.flow .site-footer[data-pattern-flow] .foot-band::before{top:0;bottom:0;height:auto;background:var(--pg-bar,var(--ink));-webkit-mask-image:none;mask-image:none}
+.flow body.home .site-footer[data-pattern-flow] .foot-band::before{top:1px}   /* one colour both sides */
+.flow .site-footer[data-pattern-flow] .foot-band::after{top:0;transform:scaleY(-1);-webkit-mask-position:50% var(--flow-y);mask-position:50% var(--flow-y)}
+
 /* latest clips */
 .clips-row{margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .clips-row::-webkit-scrollbar{display:none}

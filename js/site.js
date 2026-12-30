@@ -118,7 +118,9 @@
      shows its window onto the same drawing, so a marking that crosses the edge carries straight on in the next
      section's colour. Each gets the drawing's origin relative to itself: --flow-x, --flow-y, --flow-size. The CSS
      that uses them hangs off html.flow, so without this script the page is laid out as before.
-     The origin is the hero's own pattern where there is a hero, else the middle of the page. */
+     The origin is the hero's own pattern where there is a hero, else the middle of the page.
+     data-pattern-flow="<selector>" instead: this one (the footer) carries on the field of the .w-pat section just above,
+     which is drawn upside down, so it only needs --flow-y; the section gets .flows-down to drop its foot fade. */
   if ($("[data-pattern-flow]")) (function () {
     var ROWS = 2084 / 1508;                                   /* height of one repeat of the drawing, per width */
     var parts = $$("[data-pattern-flow]"), pat = $("main .lay .pat"), probe = d.createElement("i"), queued = false;
@@ -149,6 +151,18 @@
       var th = Math.round(tw * ROWS);
       var next = parts.map(function (el) { var p = at(el); return { x: p.x + el.clientLeft, y: p.y + el.clientTop }; });
       parts.forEach(function (el, i) {
+        var from = el.getAttribute("data-pattern-flow");
+        if (from) {
+          var src = $(from);
+          src = src && src.closest(".w-pat");
+          if (!src) return;
+          /* the same unrounded size as the CSS tile (--pw), so both halves rasterise alike */
+          var pw = Math.max(560, Math.min(w.innerWidth * 0.625, 900)), h = pw * ROWS;
+          var mirror = at(src).y + h + pw * 0.4125;             /* page row = mirror - drawing row */
+          el.style.setProperty("--flow-y", mod(next[i].y + el.clientHeight - mirror, h).toFixed(2) + "px");
+          src.classList.add("flows-down");
+          return;
+        }
         el.style.setProperty("--flow-x", Math.round(mod(x - next[i].x, tw)) + "px");
         el.style.setProperty("--flow-y", Math.round(mod(y - next[i].y, th)) + "px");
         el.style.setProperty("--flow-size", tw + "px " + th + "px");
