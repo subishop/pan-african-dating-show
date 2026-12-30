@@ -24,7 +24,7 @@
   function scrolled() {
     if (!head) return;
     var on = head.classList.contains("scrolled"), y = w.scrollY;
-    if (on ? y < 24 : y > 48) head.classList.toggle("scrolled", !on);
+    if (on ? y < 4 : y > 8) head.classList.toggle("scrolled", !on);
   }
   scrolled();
   w.addEventListener("scroll", scrolled, { passive: true });

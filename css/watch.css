@@ -9,14 +9,20 @@ body.watch main>.w-hero{border-top:0}
   --fixed:calc(var(--hh) + var(--fs) + 15.5rem);                     /* everything in the column except the video */
   --fw:max(240px,min(100vw - 2.5rem,62rem,(100svh - var(--fixed))*1.7778));
   --u:1px; --cx:50cqw; --pat-w:max(560px,min(62.5vw,115svh),90svh);   /* 90svh: the lower piece always runs past the foot, no marking cut */
-  --gy:calc(var(--hh) + var(--fs)*var(--lines)*.98 + 8rem + var(--fw)*.5625*.72);   /* the join: low on the video */
+  --gy:calc(var(--hh) + var(--fs)*var(--lines)*.98 + 6.75rem + var(--fw)*.5625*.72);   /* the join: low on the video */
   container-type:inline-size;height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:var(--hh) 0 0;text-align:center}
 .w-hero .lay-top,.w-hero .lay-low{inset:-60px}
 .w-hero .floor{height:7rem;z-index:3;background:linear-gradient(to top,rgb(var(--ground-rgb)),rgba(var(--ground-rgb),.72) 48%,rgba(var(--ground-rgb),0))}
 .w-col{position:relative;z-index:4;flex:1;display:flex;flex-direction:column;align-items:center;padding:.5rem 1.25rem 1.5rem}
+/* the header's base line: on every page hero the hairlines beside the label sit at --hh, so the space under the logo
+   matches the space over it (the logo is centred in --hh). The column starts from that line; spare height goes to
+   the foot. A label that wraps keeps its hairlines on the first line and grows downwards, clear of the logo. */
+.ss-hero.w-hero .w-col{padding-top:0;justify-content:flex-start}
+.ss-hero.w-hero .tag{--tag-lh:1.5rem;line-height:var(--tag-lh);margin-top:calc(var(--tag-lh)/-2);align-items:flex-start}
+.ss-hero.w-hero .tag i{margin-top:calc(var(--tag-lh)/2 - .5px)}
 .w-col .px{position:relative;inset:auto}
 .w-col .an{position:relative;inset:auto}
-.w-hero .tag{position:static;width:100%;max-width:80rem;gap:1rem;font-size:13px;letter-spacing:.3em;padding:0 0 0 .3em;line-height:1.5rem}
+.w-hero .tag{position:static;width:100%;max-width:80rem;gap:1rem;font-size:13px;letter-spacing:.3em;padding:0 0 0 .3em}
 .w-hero .name{position:static;transform:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.22em;margin:var(--gap) 0 0;font-size:var(--fs);line-height:.98;white-space:normal}
 .w-hero .name.long{font-size:calc(var(--fs)*.7);max-width:20ch}
 .w-hero .name .br{display:none}

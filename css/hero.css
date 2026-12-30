@@ -65,7 +65,11 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
   --u:min(.069444cqw,.128205cqh);
   --ex:max(0px,calc(100cqh - 780*var(--u)));        /* spare height above the 780 design */
   --cx:50cqw;                                       /* the clink: centre line */
-  --gy:calc(100cqh - 248*var(--u));                 /* the clink: glass height */
+  /* the header's base line: the label's hairlines sit at --hh (site.css), so the space under the logo matches the
+     space over it. --up is how far that lifts the label from its design place; the whole composition goes with it. */
+  --tag-top:calc(var(--hh,80px) - .65*var(--tag-fs)*var(--u));
+  --up:calc(max(var(--tag-y)*var(--u) + var(--ex)*.3,64px) - var(--tag-top));
+  --gy:calc(100cqh - 248*var(--u) - var(--up));     /* the clink: glass height */
   --ms:calc(500*var(--u)*var(--man-w));
   --ws:calc(500*var(--u)*var(--woman-w));
   --sk:1; --rup:30;
@@ -86,7 +90,7 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
     --ws:calc(var(--fig)*var(--woman-w));
     --clink-overlap:calc(var(--fig)*.012);
         --name-size:min(19cqw,10svh);                 /* SIP & SPARK on one line */
-    --name-top:118px;                               /* so the tagline sits just under the header */
+    --name-top:calc(var(--hh,60px) + 28px - 8.45*var(--u));   /* 28px under the label's top; its hairlines at --hh */
     --gy:calc(var(--name-top) + var(--fig)*.444 + var(--name-size)*.9);     /* glass height: their hair meets the foot of the name */
     --sk:.55; --rup:22;
     --pat-w:calc(560*var(--u)); --lift:24; --pat-cx:.36;      /* the join sits at the glasses; markings show evenly either side */
@@ -98,12 +102,12 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
 }
 
 /* phones: the hero is only as tall as its composition (the next section shows below), so no spare height collects above
-   the tagline. Same numbers as above: --name-top 118px, couple .444 + .8 of --fig, name .9, 3svh under their feet. */
+   the tagline. Same numbers as above: --name-top (--hh + 20px), couple .444 + .8 of --fig, name .9, 3svh under their feet. */
 @media (max-width:700px){
-  .ss-hero{min-height:0;height:calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh)}
+  .ss-hero{min-height:0;height:calc(var(--hh,60px) + 20px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh)}
 }
 @media (min-width:701px) and (max-aspect-ratio:21/20){   /* portrait tablets: never so short that the desktop layout takes over */
-  .ss-hero{min-height:0;height:max(96vw,calc(118px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh))}
+  .ss-hero{min-height:0;height:max(96vw,calc(var(--hh,60px) + 20px + min(83vw,40svh)*1.244 + min(19vw,10svh)*.9 + 3svh))}
 }
 
 /* ===== layers, back to front ===== */
@@ -140,13 +144,13 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
 
 /* names and tagline: between the pattern and the people */
 .words-back{position:absolute;inset:0;z-index:4}
-.tag{position:absolute;left:calc(var(--side)*var(--u));right:calc(var(--side)*var(--u));top:max(calc(var(--tag-y)*var(--u) + var(--ex)*.3),64px);
+.tag{position:absolute;left:calc(var(--side)*var(--u));right:calc(var(--side)*var(--u));top:var(--tag-top);
   display:flex;align-items:center;justify-content:center;gap:calc(var(--tag-gap)*var(--u));
   font-size:calc(var(--tag-fs)*var(--u));letter-spacing:calc(var(--tag-ls)*1em);padding-left:calc(var(--tag-ls)*1em);
   font-weight:500;text-transform:uppercase;white-space:nowrap;margin:0;line-height:1.3}
 .tag i{flex:1;height:1px;background:currentColor;opacity:.5;transform-origin:center}
 .tag i:first-child{transform-origin:right center}.tag i:last-child{transform-origin:left center}
-.name{position:absolute;left:0;right:0;top:max(calc(var(--name-y)*var(--u) + var(--ex)*.3),calc(64px + (var(--name-y) - var(--tag-y))*var(--u) - 4px));margin:0;
+.name{position:absolute;left:0;right:0;top:calc(max(calc(var(--name-y)*var(--u) + var(--ex)*.3),calc(64px + (var(--name-y) - var(--tag-y))*var(--u) - 4px)) - var(--up));margin:0;
   font-family:Anton,sans-serif;font-weight:400;font-size:calc(var(--name-fs)*var(--u));line-height:1;text-transform:uppercase;white-space:nowrap;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;transform:translateX(calc(-36*var(--u)))}
 .name .w{display:block}

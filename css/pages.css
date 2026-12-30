@@ -1,7 +1,7 @@
 /* The Pan African Dating Show. Page specific styles (Get Cast, About, Privacy, Staff, Not found). Loaded after site.css. */
 
 /* ===== small pages (privacy, staff, not found): a plain centred heading block in cream ===== */
-.lg-head{padding:4rem 0 3.5rem;text-align:center;background:var(--pg-ground,#F4EADB)}
+.lg-head{padding:0 0 3.5rem;text-align:center;background:var(--pg-ground,#F4EADB)}
 .lg-head{--acc:var(--pg-accent,#E3241F)}
 .lg-head .w-btn{margin-top:1.75rem;background:var(--red);color:var(--cream)}
 .lg-head .w-btn:hover{background:#c41c18}

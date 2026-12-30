@@ -13,7 +13,8 @@ body.sns .h-bar li a{font-weight:700}
 .sns .ss-hero .lay-top,.sns .ss-hero .lay-low{top:auto;bottom:-60px;height:calc(var(--pat-w)*1.5355 + 60px + var(--band))}
 .sns .ss-hero .pat{--my:0px}
 .sns .w-col{justify-content:center;padding:.25rem 1.25rem calc(var(--band) + .75rem)}
-.sns .w-hero .tag{font-weight:700;font-size:1.1875rem;letter-spacing:.16em;white-space:normal;line-height:1.35}
+.sns .ss-hero.w-hero .tag{--tag-lh:1.35em}
+.sns .w-hero .tag{font-weight:700;font-size:1.1875rem;letter-spacing:.16em;white-space:normal}
 .sns .w-hero .tag span{flex:0 1 auto}
 .sns .w-hero .tag i{min-width:1.5rem}
 .sns .w-hero .name{margin-top:.25rem;line-height:.95}
