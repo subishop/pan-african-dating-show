@@ -84,10 +84,6 @@ body[data-head=red] .site-header{--fg:var(--cream);--cur:var(--cream)}
 /* below 900px: logo and MENU are a pair --pw wide on the centre line, each drawing in by --pull */
 .h-bar .h-logo{position:absolute;left:calc(50% - var(--pw)/2);top:50%;transform:translateY(-50%);transform-origin:0 50%;transition:transform var(--move)}
 .scrolled .h-bar .h-logo{transform:translate(var(--pull),-50%) scale(.88)}
-.h-bar .h-logo img{transition:opacity var(--tint)}
-.h-logo .h-cream{position:absolute;opacity:0}
-.scrolled .h-logo .h-cream{opacity:1}
-.scrolled .h-logo img:not(:last-child){opacity:0}
 .h-menu,.menu-close{min-width:44px;min-height:44px;padding:0 0 0 .5rem;margin-right:-.22em;border:0;background:none;color:inherit;font:inherit;font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .menu-close{justify-self:end}
 .h-menu{position:absolute;right:calc(50% - var(--pw)/2);top:50%;transform:translateY(-50%);transition:transform var(--move)}

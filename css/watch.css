@@ -1,9 +1,7 @@
 /* Watch and Get Cast pages. Loaded after site.css. */
 
 /* ===== Watch hero. Shares hero.css (ground, pattern layers, tag, headline, button) and js/hero.js with the home hero ===== */
-/* dark page top: the header wears the cream logo, and the hero runs up behind it */
-body.watch[data-head=dark] .h-logo .h-cream{opacity:1}
-body.watch[data-head=dark] .h-logo img:not(:last-child){opacity:0}
+/* dark page top: the hero runs up behind the header */
 body.watch main>.w-hero{border-top:0}
 
 .ss-hero.w-hero{

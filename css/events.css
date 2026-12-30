@@ -3,8 +3,6 @@
 /* ===== Sip & Spark and its thanks page, in red. The language of the Watch page: watch.css gives the sections, headings,
    hairlines, button and pattern; hero.css gives the hero and the red page colours.
    Contrast: cream on this red is 3.9, so every word set on red is large text (19px bold or bigger). ===== */
-body.sns[data-head=dark] .h-logo .h-cream{opacity:1}
-body.sns[data-head=dark] .h-logo img:not(:last-child){opacity:0}
 body.sns main>:first-child{border-top:0}
 :root:not(.js) body.sns[data-head=dark] .h-bar{background:var(--pg-bar)}
 body.sns .h-bar li a{font-weight:700}
