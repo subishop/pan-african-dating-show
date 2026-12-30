@@ -53,22 +53,33 @@ body.lg main>.w-hero{border-top:0}
 .lg .w-hero .cta-wrap{margin-top:.9rem}
 .lg .w-hero .tag span{white-space:normal}
 
-/* Get Cast: the two words hold the photograph between them, each at its own speed */
-.gc-hero{--fs:min(30vw,17svh)}
-.ss-hero.w-hero.gc-hero .name{flex-direction:column;flex-wrap:nowrap;align-items:center;width:100%;margin-top:.25rem;font-size:var(--fs);line-height:1}
+/* Get Cast: "GET cast" on one line (both words at one depth, so they stay level), the photograph under it at its own */
 .ss-hero.w-hero.gc-hero{--fs:min(30vw,17svh)}
-.gc-hero .name>span,.gc-hero .name .px{display:block}
-.gc-hero .name .w{display:block;line-height:1.02}
-.gc-hero .name .amp{font-size:1em;line-height:.86;margin:-.08em 0 0;padding-bottom:.08em}
+.ss-hero.w-hero.gc-hero .name{flex-wrap:nowrap;column-gap:.18em;width:100%;margin-top:.25rem;font-size:var(--fs);line-height:1}
+.gc-hero .name>span,.gc-hero .name .px,.gc-hero .name .w{display:block}
+.gc-hero .name .w{line-height:1.02}
+.gc-hero .name .amp{font-size:1em;line-height:.86;margin:0}
 .gc-hero .gc-slot{width:min(100%,44rem);margin:.4rem 0 0}
-.gc-slot .an{display:block;padding:5px;border:1px solid #141012;border-radius:3px;background:var(--pg-ground)}
+.gc-slot .an{padding:5px;border:1px solid #141012;border-radius:3px;background:var(--pg-ground)}
 .gc-slot img{display:block;width:100%;height:min(21svh,14rem);object-fit:cover;object-position:35% 28%}
+.gc-foot{display:flex;flex-direction:column;align-items:center;width:100%}
 .gc-how{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;margin-top:.25rem;font:500 .75rem/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-underline-offset:.6em}
 
+/* wider screens: a tall picture takes whatever height the headline, the foot row and the markings' band leave over */
 @media(min-width:701px){
-  .ss-hero.w-hero.gc-hero{--fs:min(30vw,13.5svh)}
-  .gc-slot img{height:min(19svh,13rem)}
+  .ss-hero.w-hero.gc-hero{--fs:min(30vw,13.5svh);--ratio:1.9;--ph:clamp(12rem,100svh - var(--band) - var(--fs)*.9 - 13.4rem,39rem)}
+  .ss-hero.w-hero.gc-hero .name{margin-top:.65rem}
+  .ss-hero.w-hero.gc-hero .name .w{line-height:.92}
+  .ss-hero.w-hero.gc-hero .name .amp{line-height:.8}
+  .gc-hero .gc-slot{width:min(100%,var(--ph)*var(--ratio) + 12px);margin-top:.9rem}
+  .gc-slot img{height:auto;aspect-ratio:var(--ratio);object-position:50% 22%}
+  .gc-foot{flex-direction:row;justify-content:center;gap:2rem;margin-top:1rem}
+  .ss-hero.w-hero.gc-hero .gc-foot .w-line{margin:0}
+  .ss-hero.w-hero.gc-hero .gc-foot .cta-wrap{flex-direction:row;gap:2rem;margin:0}
+  .gc-how{margin:0}
 }
+@media(min-width:701px) and (max-aspect-ratio:1/1){.ss-hero.w-hero.gc-hero{--ratio:1.5}}
+@media(min-width:701px) and (min-aspect-ratio:1/1) and (max-height:720px){.ss-hero.w-hero.gc-hero{--ratio:2.2}}   /* short screens: take the width */
 @media(max-width:700px){.lg .w-hero .tag{font-size:12px;letter-spacing:.18em;gap:.6rem}}
 
 /* About: three photographs moving at three speeds */
