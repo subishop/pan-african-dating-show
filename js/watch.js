@@ -1,5 +1,6 @@
 /* Watch page only. Needs js/site.js (html.sp and --sp). Two small jobs:
-   1. keep the held hero's height, so a hero taller than the screen still shows its foot before it holds;
+   1. keep the held hero's height (so a hero taller than the screen shows its foot before it holds) and the
+      window's height (how far the hero's lower pattern rides up with the cream section);
    2. wide screens: the cream markings at the top of the Shorts draw themselves as the page scrolls, with the same
       pen strokes as the hero (data/hero-strokes.json), on a canvas that wears the finished layer's own mask. */
 (function () {
@@ -7,7 +8,11 @@
   var root = document.documentElement;
   if (!root.classList.contains('sp')) return;
   var hero = document.getElementById('hero');
-  function height() { hero.style.setProperty('--hero-h', hero.offsetHeight + 'px'); }
+  function height() {
+    hero.style.setProperty('--hero-h', hero.offsetHeight + 'px');
+    hero.style.setProperty('--vh', window.innerHeight + 'px');   // the scroll distance of the first transition
+  }
+  window.addEventListener('resize', height);
   if (window.ResizeObserver) new ResizeObserver(height).observe(hero);
   height();
   /* the held hero is under the later sections: tabbing back into it goes back to the top */

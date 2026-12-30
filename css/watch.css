@@ -153,28 +153,35 @@ body.watch main>.w-hero{border-top:0}
 .w-edge,.w-cover{display:none}
 
 /* the moving pieces get their own layers, so a slow phone slides them instead of repainting the pattern each frame */
-.sp body.watch :is(.w-col,.w-hero .lay,.w-edge i,.w-cover){will-change:transform,opacity}
+.sp body.watch :is(.w-col,.w-hero .lay,.w-edge,.w-cover){will-change:transform,opacity}
 @media(min-width:900px){.sp body.watch :is(.w-quiet,.w-grid-short>.clip){will-change:transform}}
 
-/* 1. hero into Full episodes: the hero stays put and the cream section rises over it, on an edge of whole markings */
-.sp body.watch .w-hero{position:sticky;top:0;top:min(0px,100svh - var(--hero-h,100svh));z-index:0}
-.sp body.watch .w-hero::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#3A2140;opacity:calc(var(--sp,0)*.7)}
-.sp body.watch .w-col{transform:translateY(calc(var(--sp,0)*-22svh));opacity:calc(1 - var(--sp,0)*2.4)}   /* slower than the cream, and fading so it never shows busy through the edge */
-.sp body.watch .w-hero .lay-top{transform:translateY(calc(var(--sp,0)*-6svh))}
-.sp body.watch .w-hero .lay-low{transform:translateY(calc(var(--sp,0)*-13svh))}
-.sp body.watch .w-full{z-index:1;overflow:visible;overflow-x:clip}
+/* 1. hero into Full episodes: the hero stays put and the cream rises over it. Its leading edge is the hero's own lower
+   pattern. That layer climbs with the scroll (--vh is the scroll the change takes, from js/watch.js), a little behind the
+   cream at first, until it is seated on the solid cream (--seat is that difference); its foot fade lifts and the solid,
+   whose outline follows the tops of those same markings (hero-lock-bright rows, same width and left edge), closes the
+   gaps beneath them. The markings stay behind the video and the button, which keep their full strength until the solid
+   cream covers them. The content climbs too, more slowly. */
+.sp body.watch .w-hero{position:sticky;top:0;top:min(0px,100svh - var(--hero-h,100svh));z-index:0;
+  --scrolled:calc(var(--sp,0)*var(--vh,100svh));--seat:calc(var(--hero-h,100svh) - var(--gy) - var(--pat-w)*0.14390)}
+.sp body.watch .w-col{transform:translateY(calc(var(--scrolled)*-.25))}
+/* narrow screens: a little faster, so the climbing markings do not run behind the headline */
+@media(max-width:700px){.sp body.watch .w-col{transform:translateY(calc(var(--scrolled)*-.7))}}
+.sp body.watch .w-hero .lay-top{transform:translateY(calc(var(--scrolled)*-.3))}
+.sp body.watch .w-hero .lay-low{transform:translateY(calc(clamp(0,var(--sp,0)*2.2,1)*var(--seat) - var(--scrolled)))}
+.sp body.watch .w-hero .lay-low .px{transform:none!important}                  /* no sideways sway: it must meet the solid */
+.sp body.watch .w-hero .lay-low .pat:not(.ink){opacity:calc(.9 + clamp(0,var(--sp,0)*8,1)*.1)}   /* .9 is its resting strength */
+.sp body.watch .w-hero .floor{opacity:calc(1 - var(--sp,0)*6)}
+.sp body.watch .w-full{z-index:1;overflow:visible;overflow-x:clip;--ew:max(560px,min(62.5vw,115svh),90svh)}   /* --ew: the hero's --pat-w */
 .sp body.watch .w-full>.wrap{position:relative;z-index:1}
-.sp body.watch .w-edge{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--ew)*.24);pointer-events:none;
-  --ew:clamp(560px,62.5vw,900px);--in:clamp(0,var(--sp,0)*5,1)}
-/* two copies at two speeds, sliding opposite ways: a faint one behind, the solid one in front */
-.sp body.watch .w-edge i{position:absolute;inset:0;background:var(--cream);
-  -webkit-mask:url(../img/hero-lock-edge.webp) repeat-x 50% 100%/var(--ew) auto;mask:url(../img/hero-lock-edge.webp) repeat-x 50% 100%/var(--ew) auto}
-.sp body.watch .w-edge i:first-child{left:-200px;right:-200px;opacity:.3;
-  -webkit-mask-position:calc(50% + var(--ew)*.37) 100%;mask-position:calc(50% + var(--ew)*.37) 100%;
-  transform:translate(calc((var(--sp,0) - .5)*160px),calc((1 - var(--in))*100% - var(--sp,0)*70px))}
-.sp body.watch .w-edge i:last-child{left:-80px;right:-80px;transform:translate(calc((.5 - var(--sp,0))*70px),calc((1 - var(--in))*100%))}
-/* the faint copy stands on cream when lifted, so nothing shows under it */
-.sp body.watch .w-edge i:first-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:72px;background:inherit}
+.sp body.watch .w-edge{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--ew)*0.1393);pointer-events:none;
+  background:var(--cream);transform:translateY(calc((1 - clamp(0,var(--sp,0)*10,1))*100%));
+  --swell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1508' height='210' viewBox='0 2407 1508 210'%3E%3Cpath d='M0 2439L12 2443L24 2442L36 2441L48 2446L60 2458L72 2480L84 2512L96 2537L108 2544L120 2546L132 2552L144 2555L156 2555L168 2557L180 2561L192 2564L204 2558L216 2538L228 2505L240 2476L252 2461L264 2457L276 2456L288 2454L300 2454L312 2460L324 2469L336 2474L348 2472L360 2468L372 2469L384 2476L396 2484L408 2488L420 2488L432 2490L444 2496L456 2505L468 2521L480 2542L492 2544L504 2514L516 2474L528 2449L540 2440L552 2442L564 2464L576 2514L588 2563L600 2580L612 2575L624 2565L636 2561L648 2564L660 2567L672 2567L684 2566L696 2568L708 2574L720 2581L732 2580L744 2572L756 2564L768 2561L780 2564L792 2567L804 2567L816 2565L828 2567L840 2574L852 2581L864 2581L876 2573L888 2565L900 2562L912 2561L924 2551L936 2527L948 2502L960 2486L972 2480L984 2476L996 2467L1008 2452L1020 2438L1032 2430L1044 2426L1056 2422L1068 2416L1080 2412L1092 2414L1104 2424L1116 2436L1128 2446L1140 2450L1152 2447L1164 2447L1176 2448L1188 2447L1200 2443L1212 2440L1224 2443L1236 2452L1248 2459L1260 2460L1272 2453L1284 2447L1296 2446L1308 2446L1320 2444L1332 2438L1344 2433L1356 2436L1368 2445L1380 2453L1392 2455L1404 2451L1416 2448L1428 2448L1440 2448L1452 2443L1464 2432L1476 2424L1488 2425L1500 2433L1508 2439V2617H0Z'/%3E%3C/svg%3E");
+  --x:calc(50% + var(--ew)*.14191);                                             /* the hero pattern's left edge */
+  /* laid twice, 2px apart, so no hairline shows where one repeat meets the next */
+  -webkit-mask:var(--swell) repeat-x var(--x) 100%/var(--ew) auto,var(--swell) repeat-x calc(var(--x) + 2px) 100%/var(--ew) auto;
+  mask:var(--swell) repeat-x var(--x) 100%/var(--ew) auto,var(--swell) repeat-x calc(var(--x) + 2px) 100%/var(--ew) auto}
+@media(max-width:700px){.sp body.watch .w-full{--ew:max(560px,90svh)}}
 
 /* 3. into Never miss one: the lettering comes in from the two sides and from below, each at its own speed */
 .sp body.watch .w-sub{--in:clamp(0,var(--sp,0)*1.25,1);--out:calc(1 - var(--in))}
