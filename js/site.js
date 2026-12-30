@@ -158,7 +158,9 @@
           if (!src) return;
           /* the same unrounded size as the CSS tile (--pw), so both halves rasterise alike */
           var pw = Math.max(560, Math.min(w.innerWidth * 0.625, 900)), h = pw * ROWS;
-          var mirror = at(src).y + h + pw * 0.4125;             /* page row = mirror - drawing row */
+          var quiet = $(".w-quiet", src);                        /* Watch holds it short of the foot and slides it down */
+          var travel = quiet ? src.clientHeight - quiet.offsetHeight : 0;
+          var mirror = at(src).y + travel + h + pw * 0.4125;    /* page row = mirror - drawing row */
           el.style.setProperty("--flow-y", mod(next[i].y + el.clientHeight - mirror, h).toFixed(2) + "px");
           src.classList.add("flows-down");
           return;

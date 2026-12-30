@@ -214,7 +214,7 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
    js/site.js sets --sp (data-scroll on the hero) and html.sp. At the top of the page --fringe is 0 and every value below is
    the resting one. Without html.sp (no JS, reduced motion, weak device) none of this applies. */
 .sp .ss-hero[data-scroll]{--fringe:clamp(0,var(--sp,0),1)}
-.sp:not(.hero-prep) .ss-hero[data-scroll] .lay-low .pat:not(.ink){opacity:calc(.9 + var(--fringe)*.1)}
+.sp:not(.hero-prep) .ss-hero[data-scroll] .lay-low .pat:not(.ink){opacity:calc(var(--o,1) + (1 - var(--o,1))*var(--fringe))}
 /* home: the dark floor lifts, the small words leave before the markings reach full strength, and the cream band below
    comes up a little faster than the hero, over the couple's feet */
 .sp:not(.hero-prep) .home .ss-hero .floor{opacity:calc(1 - var(--fringe))}
@@ -224,6 +224,13 @@ body[data-theme] .menu-foot .mf-event{text-decoration-color:var(--pg-bar-cur,var
   .sp:not(.hero-prep) .home .ss-hero .free{opacity:clamp(0,1 - var(--fringe)*4,1)}
 }
 .sp .home .h-proof{--fringe:clamp(0,var(--sp,0),1);--rise:min(70px,7svh);position:relative;z-index:1;transform:translateY(calc(clamp(0,var(--fringe)*2,1)*-1*var(--rise)))}
+/* events: the markings also climb a little, as if growing up out of the cream */
+.sp:not(.hero-prep) .evl .ss-hero[data-scroll] .lay-low{transform:translateY(calc(var(--fringe)*-40px))}
+/* get cast: the black markings turn the grey of the pattern in the black section below, which carries the same drawing
+   on (data-pattern-flow there), so each marking runs on across the join */
+@supports (color:color-mix(in srgb,red,blue)){
+  .sp:not(.hero-prep) .ss-hero.gc-hero[data-scroll] .lay-low .pat:not(.ink){--c:color-mix(in srgb,#241f22 calc(var(--fringe)*100%),var(--low))}
+}
 /* upright screens: the join starts higher up, so the change takes less scroll */
 @media (max-aspect-ratio:21/20){
   .sp .ss-hero[data-scroll],.sp .home .h-proof{--fringe:clamp(0,var(--sp,0)*2.8,1)}
