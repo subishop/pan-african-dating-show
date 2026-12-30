@@ -81,6 +81,15 @@ body.lg main>.w-hero{border-top:0}
 .ab-trio img{display:block;width:100%;height:min(24svh,17rem);object-fit:cover}
 .ab-trio .an>div:nth-child(2) img{height:min(29svh,21rem)}
 .ab-hook{margin:0;max-width:24rem;font:500 .875rem/1.5 Poppins,sans-serif}
+/* the markings rising from the foot are the same grey as the Story section's pattern: one drawing coming up out of it */
+.ab-hero .lay-low .pat{--c:#241f22}
+/* wide screens: larger photographs. --ph is the middle one's height; it takes the room the screen has to spare above the
+   rising markings, and never goes below the old size on short screens */
+@media(min-width:900px){
+  .ab-trio{--ph:max(min(29svh,21rem),min(37.5svh,27rem,100svh - 480px));width:min(100%,72rem,max(56rem,var(--ph)*3.85))}
+  .ab-trio img{height:calc(var(--ph)*.827)}
+  .ab-trio .an>div:nth-child(2) img{height:var(--ph)}
+}
 @media(max-width:700px){
   .ss-hero.w-hero.ab-hero{--fs:min(27vw,11svh)}
   .ab-hero .name .amp{flex-basis:100%;font-size:.75em}
