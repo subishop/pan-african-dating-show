@@ -80,6 +80,16 @@ body.lg main>.w-hero{border-top:0}
 }
 @media(min-width:701px) and (max-aspect-ratio:1/1){.ss-hero.w-hero.gc-hero{--ratio:1.5}}
 @media(min-width:701px) and (min-aspect-ratio:1/1) and (max-height:720px){.ss-hero.w-hero.gc-hero{--ratio:2.2}}   /* short screens: take the width */
+/* upright phones: the picture takes all the height the words and the markings' band leave (never wider than 4:3, never
+   taller than 4:5), so the link always sits just above the rising markings */
+@media(max-width:700px) and (orientation:portrait){
+  .ss-hero.w-hero.gc-hero .w-col{padding-bottom:calc(var(--band) + 28px)}
+  .ss-hero.w-hero.gc-hero .name{margin-top:.75rem}
+  .gc-hero .gc-slot{flex:1 0 0;display:flex;flex-direction:column;margin-top:.9rem;min-height:calc((100vw - 52px)*.75 + 12px);max-height:calc((100vw - 52px)*1.25 + 12px)}
+  .gc-slot .px,.gc-slot .an{flex:1;display:flex;flex-direction:column}
+  .gc-slot img{position:absolute;top:5px;left:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-position:45% 38%}
+  .ss-hero.w-hero.gc-hero .gc-foot .w-line{margin-top:.9rem}
+}
 @media(max-width:700px){.lg .w-hero .tag{font-size:12px;letter-spacing:.18em;gap:.6rem}}
 
 /* About: three photographs moving at three speeds */
