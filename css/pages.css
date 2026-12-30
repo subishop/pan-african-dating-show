@@ -249,22 +249,11 @@ body[data-theme=yellow] .w-pat .w-creep i{background:var(--yellow);opacity:1}
 .ab-say.rv-in li:nth-child(2){transition-delay:.12s}
 .ab-say.rv-in li:nth-child(3){transition-delay:.24s}
 
-/* ===== one continuous pattern down the page: <body data-pattern-flow>, placed by js/site.js, which adds html.flow.
-   Every section is a window onto the same drawing; only the colours change at a section edge. ===== */
-.flow body[data-pattern-flow] main>.lg-light{isolation:isolate}
-.flow body[data-pattern-flow] main>.lg-light::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pg-tone)}
-.flow body[data-pattern-flow] :is(.rag,.foot-band)::before,
-.flow body[data-pattern-flow] :is(.lg-rag,.w-pat)::after,
-.flow body[data-pattern-flow] .w-creep{display:none}           /* the fades and the second, flipped copies would break the drawing */
-.flow body[data-pattern-flow] :is(.rag,.foot-band)::after{content:"";top:0;bottom:0}
-.flow body[data-pattern-flow] .rag::after{background:#241f22}
-.flow body[data-pattern-flow] .w-quiet{transform:none;background:var(--pg-tone)}
-.flow body[data-pattern-flow] .foot-band::after{background:var(--pg-bar-tone,#241f22)}
-.flow body[data-pattern-flow] main>.lg-light::before,
-.flow body[data-pattern-flow] :is(.rag,.foot-band)::after,
-.flow body[data-pattern-flow] .w-quiet{
+/* ===== one pattern across a join. Only where two patterned sections touch: put data-pattern-flow on the lower one.
+   js/site.js places the drawing so it carries on from the hero's markings, and adds html.flow. The section's own foot
+   (fade or edge) stays as it is. ===== */
+.flow .lg-rag[data-pattern-flow] .rag::before{display:none}   /* its separate top piece: the drawing now arrives from above */
+.flow .lg-rag[data-pattern-flow] .rag::after{top:0;background:#241f22;
   -webkit-mask-image:url(../img/hero-pattern-mask-1500.webp);mask-image:url(../img/hero-pattern-mask-1500.webp);
   -webkit-mask-repeat:repeat;mask-repeat:repeat;-webkit-mask-size:var(--flow-size);mask-size:var(--flow-size);
   -webkit-mask-position:var(--flow-x) var(--flow-y);mask-position:var(--flow-x) var(--flow-y)}
-.flow body[data-pattern-flow] .w-sec.lg-under{padding-top:4.5rem}   /* no creeping strip to clear */
-@media(min-width:56rem){.flow body[data-pattern-flow] .w-sec.lg-under{padding-top:6.5rem}}

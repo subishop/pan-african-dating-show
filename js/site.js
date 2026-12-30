@@ -114,14 +114,14 @@
   /* Load heavy background art only when it is close to the screen. */
   watch("[data-near]", function (el) { el.classList.add("near"); }, 0, "500px 0px");
 
-  /* One continuous pattern down the page (<body data-pattern-flow>): every section shows its own window onto the
-     same drawing, so a marking that crosses a section edge carries straight on in the next section's colour. Each
-     section (and the footer) gets the drawing's origin relative to itself: --flow-x, --flow-y, --flow-size. The CSS
+  /* One pattern across a join: a patterned section that sits against another one opts in with data-pattern-flow and
+     shows its window onto the same drawing, so a marking that crosses the edge carries straight on in the next
+     section's colour. Each gets the drawing's origin relative to itself: --flow-x, --flow-y, --flow-size. The CSS
      that uses them hangs off html.flow, so without this script the page is laid out as before.
      The origin is the hero's own pattern where there is a hero, else the middle of the page. */
-  if (d.body.hasAttribute("data-pattern-flow")) (function () {
+  if ($("[data-pattern-flow]")) (function () {
     var ROWS = 2084 / 1508;                                   /* height of one repeat of the drawing, per width */
-    var parts = $$("main>*,.site-footer"), pat = $("main .lay .pat"), probe = d.createElement("i"), queued = false;
+    var parts = $$("[data-pattern-flow]"), pat = $("main .lay .pat"), probe = d.createElement("i"), queued = false;
     probe.style.cssText = "position:absolute;visibility:hidden;height:0;left:var(--mx);top:var(--my);width:var(--pat-w)";
     /* layout position on the page: unlike getBoundingClientRect it ignores entrance and parallax transforms */
     function at(el) {
@@ -154,7 +154,6 @@
         el.style.setProperty("--flow-size", tw + "px " + th + "px");
       });
       root.classList.add("flow");
-      /* the padding the class changes moves the sections: the ResizeObserver below places them again */
     }
     function queue() { if (!queued) { queued = true; requestAnimationFrame(place); } }
     place();
